@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "out=$(git -C \"${CLAUDE_PROJECT_DIR:-.}\" status --short -- 'encargo-*.md' 'respuesta-*.md' 2>/dev/null); [ -n \"$out\" ] && printf 'ENCARGOS SIN TRATAR (ficheros de otras sesiones, nuevos o con cambios sin confirmar en git; ver la regla en CLAUDE.md):\\n%s\\n' \"$out\"; true",
+            "command": "c=\"$HOME/SynologyDrive/ReposGH/Docencia/coordinacion\"; r=\"${CLAUDE_PROJECT_DIR:-.}\"; out=$(git -C \"$c\" status --short -- para-nacaltex/ 2>/dev/null); prov=$(git -C \"$c\" status --short -- para-el-paquete/ 2>/dev/null); viejo=$(git -C \"$r\" status --short -- 'encargo-*.md' 'respuesta-*.md' 2>/dev/null | grep -v '^ \\?D'); [ -n \"$out\" ] && printf 'ENCARGOS SIN TRATAR en coordinacion/para-nacaltex/ (ficheros de otras sesiones, nuevos o con cambios sin commit; ver la regla en CLAUDE.md):\\n%s\\n' \"$out\"; [ -n \"$prov\" ] && printf 'ENCARGOS SIN TRATAR en coordinacion/para-el-paquete/ (nombre provisional: tratarlos y moverlos a para-nacaltex/):\\n%s\\n' \"$prov\"; [ -n \"$viejo\" ] && printf 'ENCARGOS SIN TRATAR en la raíz de NAcALTex (sitio antiguo: tratarlos y moverlos a coordinacion/para-nacaltex/):\\n%s\\n' \"$viejo\"; true",
             "timeout": 10
           }
         ]

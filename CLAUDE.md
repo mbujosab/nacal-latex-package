@@ -6,32 +6,53 @@ Marcos sobre otro proyecto (probabilidad en el caso finito, carpeta
 una auditoría del paquete y que el tema se tratara en una conversación
 aparte, en esta carpeta. Léelo entero antes de tocar nada.
 
-## Encargos de otras sesiones (desde el 16/11/2026)
+## Encargos de otras sesiones (desde el 27/11/2026)
 
-Los encargos de otras sesiones (el libro, el material de clase, etc.) llegan
-a la raíz en ficheros `encargo-*.md` y `respuesta-*.md`. Un fichero de esos
-nuevo o con cambios sin confirmar en git es un encargo sin tratar.
+Los encargos de otras sesiones (el libro, el módulo de Python `nacallib`,
+el material de clase, etc.) llegan a la carpeta de coordinación, en la
+subcarpeta propia:
+`~/SynologyDrive/ReposGH/Docencia/coordinacion/para-nacaltex/`, en ficheros
+`encargo-*.md` y `respuesta-*.md`. Esa carpeta tiene su propio git, sin
+remoto: los encargos no se publican (este repositorio está en GitHub).
+Un fichero nuevo o con cambios sin commit en la subcarpeta es un encargo
+sin tratar. Reglas en `LEEME.md` de esa carpeta. Este repositorio está en
+otra rama del disco: usa siempre la ruta completa, no `../coordinacion`.
 
 - Un hook (`.claude/settings.json`) lo comprueba cada vez que Marcos escribe
   y avisa con una línea «ENCARGOS SIN TRATAR». Si el aviso no aparece al
   empezar la sesión, haz la comprobación a mano:
-  `git status --short -- 'encargo-*.md' 'respuesta-*.md'`.
+  `git -C ~/SynologyDrive/ReposGH/Docencia/coordinacion status --short -- para-nacaltex/`.
+- Provisional: el hook mira también `para-el-paquete/` (nombre que puso
+  `nacallib` el 27/11; se le pidió cambiarlo a `para-nacaltex/` en
+  `para-nacal/respuesta-nombre-de-la-subcarpeta-desde-nacaltex.md`) y la
+  raíz de este repositorio (sitio antiguo). Lo que llegue ahí se trata
+  igual y se mueve a `para-nacaltex/`, sin commit en este repositorio.
+  Cuando `nacallib` confirme el cambio, quitar esas dos comprobaciones.
 - Si hay alguno, léelo, di en pantalla cuál es y de qué repositorio viene,
   resume lo que pide en pocas líneas y pregunta a Marcos qué hacer. No
   cambies nada hasta que responda. Si Marcos ha pedido otra cosa en ese
   mensaje, atiéndela y da el aviso al final.
 - Cuando el encargo esté tratado, anota la respuesta al final del fichero y
-  confírmalo en git. Mientras no se confirme, el aviso seguirá saliendo.
-- Para pedir o responder algo a otro repositorio, escribe allí un fichero
-  con uno de esos nombres y no lo confirmes en git: lo confirma quien lo
-  recibe. Al libro: `encargo-desde-nacaltex.md` o
-  `respuesta-desde-nacaltex.md` en
-  `~/SynologyDrive/ReposGH/Docencia/CursoDeAlgebraLineal-SRC/`.
+  haz commit **en el repositorio de coordinación y solo de la subcarpeta
+  propia**: `git -C ~/SynologyDrive/ReposGH/Docencia/coordinacion add para-nacaltex/`
+  y después el commit. Nunca `git add -A` allí: se llevaría encargos de
+  otras sesiones sin tratar. Mientras no haya commit, el aviso seguirá
+  saliendo.
+- Para pedir o responder algo a otra sesión, escribe en su subcarpeta un
+  fichero `encargo-…-desde-nacaltex.md` o `respuesta-…-desde-nacaltex.md`
+  y no hagas commit: lo hace quien lo recibe. Subcarpetas: `para-el-libro/`,
+  `para-nacal/` (módulo de Python), `para-las-clases/`,
+  `para-los-notebooks/`, `para-los-videos/`. Ya no se escribe en la raíz
+  de `CursoDeAlgebraLineal-SRC`.
+- Los encargos anteriores al 27/11/2026 (`encargo-desde-el-libro.md`,
+  `respuesta-desde-el-libro.md`) se movieron a `para-nacaltex/`; siguen en
+  el historial de git de este repositorio, que no se reescribe.
 - Las reglas de coordinación entre el libro, el módulo de Python, el
   material de clase, los vídeos y los Notebooks están en
-  `coordinacion-entre-repositorios.md` de ese repositorio: el libro manda en
-  qué notación se usa y este paquete en cómo se compone. Las cautelas de
-  este fichero (banco de pruebas, versiones etiquetadas) siguen mandando aquí.
+  `coordinacion-entre-repositorios.md` de cada uno de esos repositorios: el
+  libro manda en qué notación se usa y este paquete en cómo se compone. Las
+  cautelas de este fichero (banco de pruebas, versiones etiquetadas) siguen
+  mandando aquí.
 
 ## Qué es nacal
 
