@@ -22,12 +22,11 @@ otra rama del disco: usa siempre la ruta completa, no `../coordinacion`.
   y avisa con una línea «ENCARGOS SIN TRATAR». Si el aviso no aparece al
   empezar la sesión, haz la comprobación a mano:
   `git -C ~/SynologyDrive/ReposGH/Docencia/coordinacion status --short -- para-nacaltex/`.
-- Provisional: el hook mira también `para-el-paquete/` (nombre que puso
-  `nacallib` el 27/11; se le pidió cambiarlo a `para-nacaltex/` en
-  `para-nacal/respuesta-nombre-de-la-subcarpeta-desde-nacaltex.md`) y la
-  raíz de este repositorio (sitio antiguo). Lo que llegue ahí se trata
-  igual y se mueve a `para-nacaltex/`, sin commit en este repositorio.
-  Cuando `nacallib` confirme el cambio, quitar esas dos comprobaciones.
+- Provisional: el hook mira también la raíz de este repositorio (sitio
+  antiguo). Lo que llegue ahí se trata igual y se mueve a `para-nacaltex/`,
+  sin commit en este repositorio. Quitar esa comprobación cuando ninguna
+  sesión cite ya la raíz. (El nombre `para-el-paquete/`, que puso
+  `nacallib` el 27/11, se cambió a `para-nacaltex/` ese mismo día.)
 - Si hay alguno, léelo, di en pantalla cuál es y de qué repositorio viene,
   resume lo que pide en pocas líneas y pregunta a Marcos qué hacer. No
   cambies nada hasta que responda. Si Marcos ha pedido otra cosa en ese
