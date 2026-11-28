@@ -4,6 +4,9 @@
 escribir el [[https://github.com/mbujosab/CursoDeAlgebraLineal/blob/master/libro.pdf][libro]] para el curso de Álgebra Lineal del [[https://www.ucm.es/estudios/grado-economia][Grado en
 Economía]] de la [[https://www.ucm.es/][UCM]].
 
+Página web del paquete, con la documentación y la descarga de
+~nacal.sty~: [[https://mbujosab.github.io/nacal-latex-package/]]
+
 Cualquier error o sugerencia correspondiente al paquete [[https://github.com/mbujosab/nacal-latex-package][nacal.sty]] debe
 ser enviada a:
 
