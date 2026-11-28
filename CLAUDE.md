@@ -678,3 +678,14 @@ LaTeX en `mathjax/LEEME.org`.
   su definición. La prueba exige que lo expandido se componga igual que con
   el `.js`: si se cambia una regla en `plantilla.js`, cambiarla también en
   `expande.py` y en la lista de reglas de `LEEME.org`.
+
+## v2.4 (instalada el 29/11/2026)
+
+Encargo de la traducción del libro al inglés: con la opción `eng`, `\rg`
+imprime «rank» y el espejo «mir» (con `\eng{…}{…}`). Banco contra `ref2`:
+solo cambian los 8 documentos en inglés y solo en «rg»→«rank»; vídeos y AMC
+idénticos (detalle en `CHANGELOG.md`). Etiqueta `v2.4`, instalada en
+`~/texmf/tex/latex/nacal/` (la v2.3 instalada está en
+`~/temporal/nacal-instalada-v2.3/`), `master` fusionada en `main` y subida.
+`ref2` ya no reproduce esos 8 documentos: la candidata `v24` del banco sirve
+de referencia para ellos. `nacal-moodle` no se tocó (sigue en español).

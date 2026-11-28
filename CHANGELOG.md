@@ -3,6 +3,27 @@
 Cada versión tiene una etiqueta git con el mismo nombre (`v1.3.1`, `v1.4`…).
 En `~/texmf` solo se instalan versiones etiquetadas.
 
+## v2.4 (2026-11-29)
+
+Cambio visible, solo con la opción `eng`. Sale de un encargo de la sesión
+que traduce el libro al inglés, acordado con Marcos.
+
+- `\rg` (y con él `\rango`) imprime «rank» en lugar de «rg».
+- El espejo (`\EOEsu`, `\EOEpr`, `\EOEg`, `\EInvOEg`, `\dEOEgE`, `\dEOEg`,
+  `\dEInvOEg`) imprime «mir» (*mirror*, término del libro inglés) en lugar
+  de «esp».
+- Se hace con `\eng{…}{…}`, como `\VectFFF`. Sin opción o con `esp`, nada
+  cambia. Un documento que define su propio `\eng` antes de cargar el
+  paquete decide él el idioma (así lo hacían ya `\VectFFF`).
+- Pruebas: banco contra `ref2`, 230 idénticos y 8 distintos, todos en
+  inglés (`P02`–`P06` de Matemáticas II y `2026-Quiz1-C_EN`); comprobado
+  que el texto solo difiere en «rg»→«rank» (ningún «esp» de espejo en esos
+  documentos). Vídeos (2 155 fórmulas) y seis exámenes AMC, idénticos.
+  `nacal-mathjax` regenerado (solo cambia la versión; no incluye estas
+  macros); su prueba, sin fallos.
+- `nacal-moodle` no cambia: sus definiciones HTML de `\rg` y del espejo
+  siguen en español (los bancos de preguntas están en español).
+
 ## Macros para MathJax (2026-11-28)
 
 No es una versión del paquete: `nacal.sty` no cambia. Sale de dos encargos, de

@@ -18,7 +18,7 @@
 % \iffalse
 %<package>\NeedsTeXFormat{LaTeX2e}[2005/12/01]
 %<package>\ProvidesPackage{nacal}
-%<package>    [2026/11/20 v2.3 Notacion Asociativa para un Curso de Algebra Lineal]
+%<package>    [2026/11/29 v2.4 Notacion Asociativa para un Curso de Algebra Lineal]
 %<package>\RequirePackage{amsmath,amssymb}
 %<package>\RequirePackage{xcolor}
 %<package>\RequirePackage{xparse}
@@ -86,6 +86,7 @@
 % \changes{v2.1}{2026/11/16}{Opción avisacaja; guía rápida de sufijos en la documentación}
 % \changes{v2.2}{2026/11/19}{Compilación más rápida: el cambio de caja se calcula una vez por argumento y \cs{RidxE} no repite el objeto cinco veces. Con avisacaja, \cs{eleVV} y \cs{eleMM} ya no avisan}
 % \changes{v2.3}{2026/11/20}{Más rápido: el cambio de caja guardado admite también argumentos con comandos protegidos o robustos}
+% \changes{v2.4}{2026/11/29}{Con la opción eng, \cs{rg} (y \cs{rango}) imprime «rank» y el espejo (\cs{EOEsu}, \cs{EOEg}\dots) «mir»}
 %
 % \GetFileInfo{nacal.sty}
 %
@@ -124,7 +125,10 @@
 % Opciones:
 % \begin{itemize}
 % \item \texttt{esp} (por defecto) y \texttt{eng} eligen el idioma de
-%   algunos macros.
+%   algunos macros: con \texttt{eng}, «row» en \cs{VectFFF}, «rank» en
+%   \cs{rg} y \cs{rango}, y «mir» (\emph{mirror}) en el espejo
+%   (\cs{EOEsu}, \cs{EOEpr}, \cs{EOEg}, \cs{EInvOEg}, \cs{dEOEgE},
+%   \cs{dEOEg}, \cs{dEInvOEg}).
 % \item \texttt{v1}: carga además \texttt{nacal-probabilidad} y
 %   \texttt{nacal-econometria}, que se conservan congelados tal como
 %   estaban en la versión 1.6. Con \verb|\usepackage[v1]{nacal}| un
@@ -7165,7 +7169,7 @@
 % \begin{macro}{\EOEsu}
 % Espejo de oper. elem. que suma un múltiplo de una componente a otra
 %    \begin{macrocode}
-\NewDocumentCommand\EOEsu{mmm}{\ensuremath{ \operatorname{esp}\Bigl(\OEsu{#1}{#2}{#3}\Bigr)}\xspace}
+\NewDocumentCommand\EOEsu{mmm}{\ensuremath{ \operatorname{\eng{esp}{mir}}\Bigl(\OEsu{#1}{#2}{#3}\Bigr)}\xspace}
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7173,7 +7177,7 @@
 % \begin{macro}{\EOEpr}
 % Espejo de oper. elem. que multiplica una componente por un número
 %    \begin{macrocode}
-\NewDocumentCommand\EOEpr {mm}{\ensuremath{ \operatorname{esp}\Bigl(\OEpr{#1}{#2}    \Bigr)}\xspace}
+\NewDocumentCommand\EOEpr {mm}{\ensuremath{ \operatorname{\eng{esp}{mir}}\Bigl(\OEpr{#1}{#2}    \Bigr)}\xspace}
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7197,7 +7201,7 @@
 % \begin{macro}{\EOEg}
 % Operación espejo de una operación elemental genérica
 %    \begin{macrocode}
-\NewDocumentCommand \EOEg{O{}O{}}{\ensuremath{ \operatorname{esp}( \OEg[#1][#2]      ) }\xspace}
+\NewDocumentCommand \EOEg{O{}O{}}{\ensuremath{ \operatorname{\eng{esp}{mir}}( \OEg[#1][#2]      ) }\xspace}
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7213,7 +7217,7 @@
 % \begin{macro}{\EInvOEg}
 % Espejo de la inversa de una operación elemental genérica
 %    \begin{macrocode}
-\NewDocumentCommand\EInvOEg{O{} }{\ensuremath{ \operatorname{esp}( \InvOEg[#1]       ) }\xspace}
+\NewDocumentCommand\EInvOEg{O{} }{\ensuremath{ \operatorname{\eng{esp}{mir}}( \InvOEg[#1]       ) }\xspace}
 %    \end{macrocode}
 % \end{macro}
 %
@@ -7243,8 +7247,8 @@
 % \begin{macro}{\dEOEg}
 % Operación espejo de una elemental genérica con exponente y sin exponente
 %    \begin{macrocode}
-\NewDocumentCommand\dEOEgE {mm}{\ensuremath{ \operatorname{esp}(\dOEgE{#1}{#2}     )   }\xspace}
-\NewDocumentCommand\dEOEg   {m}{\ensuremath{ \operatorname{esp}(\dOEg {#1}         )   }\xspace}
+\NewDocumentCommand\dEOEgE {mm}{\ensuremath{ \operatorname{\eng{esp}{mir}}(\dOEgE{#1}{#2}     )   }\xspace}
+\NewDocumentCommand\dEOEg   {m}{\ensuremath{ \operatorname{\eng{esp}{mir}}(\dOEg {#1}         )   }\xspace}
 %    \end{macrocode}
 % \end{macro}
 % \end{macro}
@@ -7261,7 +7265,7 @@
 % \begin{macro}{\dEInvOEg}
 % Operación espejo de la inversa de una elemental genérica
 %    \begin{macrocode}
-\NewDocumentCommand\dEInvOEg{m}{\ensuremath{ \operatorname{esp}(\dInvOEg{#1} )         }\xspace}
+\NewDocumentCommand\dEInvOEg{m}{\ensuremath{ \operatorname{\eng{esp}{mir}}(\dInvOEg{#1} )         }\xspace}
 %    \end{macrocode}
 % \end{macro}
 %
@@ -8765,9 +8769,9 @@
 %
 %
 % \begin{macro}{\rg}
-% Operador rango
+% Operador rango («rank» con la opción \texttt{eng})
 %    \begin{macrocode}
-\DeclareMathOperator{\rg}{rg}
+\DeclareMathOperator{\rg}{\eng{rg}{rank}}
 %    \end{macrocode}
 % \end{macro}
 %
