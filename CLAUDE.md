@@ -6,32 +6,53 @@ Marcos sobre otro proyecto (probabilidad en el caso finito, carpeta
 una auditoría del paquete y que el tema se tratara en una conversación
 aparte, en esta carpeta. Léelo entero antes de tocar nada.
 
-## Encargos de otras sesiones (desde el 16/11/2026)
+## Encargos de otras sesiones (desde el 27/11/2026)
 
-Los encargos de otras sesiones (el libro, el material de clase, etc.) llegan
-a la raíz en ficheros `encargo-*.md` y `respuesta-*.md`. Un fichero de esos
-nuevo o con cambios sin confirmar en git es un encargo sin tratar.
+Los encargos de otras sesiones (el libro, el módulo de Python `nacallib`,
+el material de clase, etc.) llegan a la carpeta de coordinación, en la
+subcarpeta propia:
+`~/SynologyDrive/ReposGH/Docencia/coordinacion/para-nacaltex/`, en ficheros
+`encargo-*.md` y `respuesta-*.md`. Esa carpeta tiene su propio git, sin
+remoto: los encargos no se publican (este repositorio está en GitHub).
+Un fichero nuevo o con cambios sin commit en la subcarpeta es un encargo
+sin tratar. Reglas en `LEEME.md` de esa carpeta. Este repositorio está en
+otra rama del disco: usa siempre la ruta completa, no `../coordinacion`.
 
 - Un hook (`.claude/settings.json`) lo comprueba cada vez que Marcos escribe
   y avisa con una línea «ENCARGOS SIN TRATAR». Si el aviso no aparece al
   empezar la sesión, haz la comprobación a mano:
-  `git status --short -- 'encargo-*.md' 'respuesta-*.md'`.
+  `git -C ~/SynologyDrive/ReposGH/Docencia/coordinacion status --short -- para-nacaltex/`.
+- Provisional: el hook mira también la raíz de este repositorio (sitio
+  antiguo). Lo que llegue ahí se trata igual y se mueve a `para-nacaltex/`,
+  sin commit en este repositorio. Quitar esa comprobación cuando ninguna
+  sesión cite ya la raíz. (El nombre `para-el-paquete/`, que puso
+  `nacallib` el 27/11, se cambió a `para-nacaltex/` ese mismo día.)
 - Si hay alguno, léelo, di en pantalla cuál es y de qué repositorio viene,
   resume lo que pide en pocas líneas y pregunta a Marcos qué hacer. No
   cambies nada hasta que responda. Si Marcos ha pedido otra cosa en ese
   mensaje, atiéndela y da el aviso al final.
 - Cuando el encargo esté tratado, anota la respuesta al final del fichero y
-  confírmalo en git. Mientras no se confirme, el aviso seguirá saliendo.
-- Para pedir o responder algo a otro repositorio, escribe allí un fichero
-  con uno de esos nombres y no lo confirmes en git: lo confirma quien lo
-  recibe. Al libro: `encargo-desde-nacaltex.md` o
-  `respuesta-desde-nacaltex.md` en
-  `~/SynologyDrive/ReposGH/Docencia/CursoDeAlgebraLineal-SRC/`.
+  haz commit **en el repositorio de coordinación y solo de la subcarpeta
+  propia**: `git -C ~/SynologyDrive/ReposGH/Docencia/coordinacion add para-nacaltex/`
+  y después el commit. Nunca `git add -A` allí: se llevaría encargos de
+  otras sesiones sin tratar. Mientras no haya commit, el aviso seguirá
+  saliendo.
+- Para pedir o responder algo a otra sesión, escribe en su subcarpeta un
+  fichero `encargo-…-desde-nacaltex.md` o `respuesta-…-desde-nacaltex.md`
+  y no hagas commit: lo hace quien lo recibe. Subcarpetas: `para-el-libro/`,
+  `para-nacal/` (módulo de Python), `para-las-clases/`,
+  `para-los-notebooks/`, `para-los-videos/`. Ya no se escribe en la raíz
+  de `CursoDeAlgebraLineal-SRC`.
+- Los encargos anteriores al 27/11/2026 (`encargo-desde-el-libro.md`,
+  `respuesta-desde-el-libro.md`) se movieron a `para-nacaltex/`; siguen en
+  el historial de git de este repositorio, que no se reescribe.
 - Las reglas de coordinación entre el libro, el módulo de Python, el
-  material de clase, los vídeos y los Notebooks están en
-  `coordinacion-entre-repositorios.md` de ese repositorio: el libro manda en
-  qué notación se usa y este paquete en cómo se compone. Las cautelas de
-  este fichero (banco de pruebas, versiones etiquetadas) siguen mandando aquí.
+  material de clase, los vídeos y los Notebooks están en una sola copia,
+  `~/SynologyDrive/ReposGH/Docencia/coordinacion/coordinacion-entre-repositorios.md`
+  (desde el 27/11/2026 ya no se copia en cada repositorio): el
+  libro manda en qué notación se usa y este paquete en cómo se compone. Las
+  cautelas de este fichero (banco de pruebas, versiones etiquetadas) siguen
+  mandando aquí.
 
 ## Qué es nacal
 
@@ -336,7 +357,9 @@ Todo se compila en esta máquina; Andrés baja `nacal` de GitHub a su `~/texmf`.
   cargan `nacal[soloAL]` y definen `\media` y `\dt` en su preámbulo; en
   `S03-Lecc03` se quitó un `\RenewDocumentCommand\sesp` sin uso; 17 figuras
   idénticas (los `.tex` de `tex/`, fuera de git, llevan el mismo cambio).
-  `org-pract/CursoAntiguo` (2023) sigue usando probabilidad: `[v1]` o archivo.
+  `org-pract/CursoAntiguo` (2023) usa probabilidad: resuelto el 11/11/2026
+  con `\usepackage[v1]{nacal}` en sus 21 ficheros (commit de PEconometria
+  de esa fecha; visto el 20/11, sin compilarlos).
   `qbank` (commit `0e76f41`): los ejemplos cargan `ectrnot-moodle`; es
   provisional, `NOTA-notacion-ejemplos.org` pide decidir cuando se retome.
   Marcos aprobó publicar `ectrnot` en GitHub (lo sube él).
@@ -367,10 +390,10 @@ Todo se compila en esta máquina; Andrés baja `nacal` de GitHub a su `~/texmf`.
   `~/temporal/estrategia-fable/respaldo-fase4/`); `libro` y `nota3` idénticos
   a la referencia v1.6. Sin tocar: `probnot/`, los informes y
   `basura/kalman/kalman4.org` (línea comentada).
-  Pendiente: `[v1]` en los textos de la carpeta compartida con Andrés (42
-  ficheros cargan `nacal` sin opciones) coordinado con él; `CursoAntiguo` de
-  PEconometria; fase 5.
-- **Banco hoy**: la referencia vigente es `~/temporal/nacal-banco/ref1`
+  Lo que aquí quedó anotado como pendiente está hecho: `[v1]` en la carpeta
+  compartida (11/11), `CursoAntiguo` de PEconometria (11/11) y la fase 5.
+- **Banco (superado el 20/11/2026 por `ref2`, ver más abajo)**: la
+  referencia era `~/temporal/nacal-banco/ref1`
   (v1.6, 230 documentos, fuentes ya migradas; idéntica a la v2.0 salvo los
   dos documentos del libro de probabilidad, que desde el 11/11 llevan `[v1]`).
   `ref0` es anterior a la migración. Tras cambiar fuentes: `instantanea`,
@@ -485,3 +508,143 @@ Tres exámenes AMC recientes idénticos a la v2.1; los `qbank` no se pasaron.
   fuentes: medido, no compensa (0,3 s más sobre la v2.3) y se pierde la red
   de seguridad.
 - `\Matdim` en texto corrido: Marcos decidió dejarlo tal cual (20/11).
+
+## Referencia del banco: `ref2` (20/11/2026)
+
+- **La referencia vigente es `~/temporal/nacal-banco/ref2`** (sustituye a
+  `ref1`): 230 documentos, `nacal` v2.3, `ectrnot` v1.1 y `alprobnot` v1.0,
+  fuentes copiadas el 20/11/2026; dos pasadas finales idénticas (`ref2` y
+  `ref2b`). Auxiliares en `~/temporal/nacal-banco/trabajo`; los de `ref1`
+  quedan en `trabajo-ref1-v16`. El `.sty` de la referencia está en
+  `~/temporal/nacal-banco/sty/v23/`. Para probar un candidato:
+  `JOBS=6 banco.sh generar DIR NOMBRE` y `banco.sh comparar ref2 NOMBRE`.
+- `libro` y `nota3` del libro de probabilidad ya compilan dentro del banco,
+  y `2026-Quiz2-C` vuelve a reproducirse.
+- `MatematicasII-SRC` se reorganizó: `Version0/` ya no existe, el material
+  está en `clases/` (`partes/`, `lecciones/`, `problemas/`). `banco.sh` lee
+  `clases/` y compone las transparencias con la receta del makefile nuevo.
+  Si `instantanea` da un error de `rsync`, es que algún repositorio ha
+  cambiado de estructura: el banco seguiría con la copia vieja sin avisar
+  más que en esa línea.
+- El ciclo completo (instantánea, `preparar`, dos pasadas y comparar) tarda
+  unos 12 minutos con `JOBS=6` y el turbo activo.
+- **Vídeos**: `pruebas/banco-manim.sh` (`instantanea`, `generar DIR NOMBRE`,
+  `comparar A B`) compila con `latex` las 2 155 fórmulas que manim guardó en
+  `media/Tex` de `VideosMates2` y `videoMath2` y compara los DVI. Referencia
+  en `~/temporal/nacal-banco/manim/ref2` (dos generaciones idénticas).
+- `~/temporal/nacal-banco-B` queda obsoleto: enlaza a las fuentes del banco,
+  que han cambiado.
+
+## Exploración cerrada: negrita guardada en cajas (20/11/2026)
+
+Lo que queda de `nacal` en el tiempo de compilación es `\boldsymbol`. Se
+exploró guardar en cajas la negrita ya compuesta: el libro baja de 14,5 s a
+10,5 s y las transparencias `P04_screen` de 26,3 s a 11,4 s; Econometría
+apenas (de 51,5 s a 48,5 s). Banco idéntico a `ref2` con la variante
+prudente, pero tiene un riesgo que la v2.3 no tiene (falla en silencio si el
+contexto cambia). **Marcos decidió no adoptarlo por ahora.** Todo lo
+aprendido, las dos trampas encontradas y el prototipo están en
+`pruebas/prototipos/cajas-boldsymbol.org` y `.diff`: leerlos antes de volver
+a tocar `\boldsymbol`. La parte de Econometría habría que estudiarla en
+`ectrnot`.
+
+## `alprobnot` v1.1 (instalada el 20/11/2026 por la sesión del libro)
+
+`libro-P` ocupaba 13 de las 16 familias matemáticas (el umbral es 14);
+`libro` y Matemáticas II, 11 o 12. Marcos pidió adelantarse: `alprobnot`
+v1.1 lleva el mismo cambio que `ectrnot` v1.1 y baja todos a 10. El libro
+la aplicó y la confirmó en su git el mismo día (respuesta en
+`respuesta-desde-el-libro.md`); por el enlace de `~/texmf` es la que usa
+también Matemáticas II. Copia del candidato en
+`pruebas/prototipos/alprobnot-v1.1-candidato.sty` (y `.diff`).
+Pruebas: banco contra `ref2`, 230 idénticos; `libro-P` con `P-Cap03` y
+`P-Cap04` activados (están comentados en `libro-P.tex`, y ahí están 11 de
+los 12 `\bigtimes`), idéntico; las ocho partes de Matemáticas II en inglés,
+idénticas. Desde entonces la muestra tiene 238 documentos (`P00` a `P07` en
+print-profENG, añadidos a `ref2`).
+Lección: contar apariciones en los fuentes no dice qué se compila; mirar
+qué ficheros incluye el documento principal.
+Para medir las familias de un documento:
+`pdflatex -jobname X '\AtEndDocument{\typeout{\expandafter\the\csname c@mv@normal\endcsname}}\input{X.tex}'`.
+Avisos informativos (20/11/2026), en `encargo-desde-nacaltex.md` sin
+confirmar: `MatematicasII-SRC` (le llegará `alprobnot` v1.1 por el enlace
+cuando el libro lo aplique), `qbank-econometria` y `qbank` (`ectrnot` v1.1
+ya instalada). `Econometria-SRC` no tiene sesión: lo lleva Marcos. Andrés
+no usa ni `alprobnot` ni `ectrnot`: no hay que avisarle. Los qbank y
+Econometría no tienen el aviso automático de encargos: decírselo a Marcos
+al abrir sesión allí.
+
+## Limpieza de `~/temporal` (20/11/2026)
+
+Hecha a petición de Marcos: de 8,7 GB a unos 2,2 GB. **Casi todas las rutas
+de `~/temporal` que cita este fichero más arriba ya no existen** (raíces
+`nacal-banco-B`, `-C`, `-migrado`, `-v1`; `nacal-flujo`; `nacal-v2`; las
+`nacal-instalada-v1.3` a `v2.1`; pruebas de `nacal-moodle` y de AMC;
+`probnot-borrador` e `-inventario`; referencias `ref0`, `ref1`, etc.).
+Sus resultados están en `CHANGELOG.md` y en este fichero. Queda:
+
+- `~/temporal/nacal-banco/`: `fuentes`, `trabajo`, `ref2`, `sty/v23`,
+  `manim/{fuentes,ref2}` y `qbank/` (copia `src-20261120` y las últimas
+  generaciones).
+- `nacal-instalada-v2.2` y `ectrnot-instalada-v1.0` (para volver atrás),
+  `estrategia-fable` (plan y copias previas de ficheros que no estaban en
+  git), `Econometria-copia-2026-11-05`, `nacal-moodle-congelado`,
+  `nacal-guiones-v23`.
+- No son de esta sesión y no se tocan: `MatematicasII-SRC`, `CloudStation`
+  y `SynologyDrive` (carpetas de compilación de los makefiles, con uso
+  reciente), `MatematicasII-referencia`/`-nacal030`/`-nacal041`,
+  `matII-tex-acumulados`, `nacal-banco-python`, `nacal-muestra-fracciones`,
+  `revision-fable`, `init-prueba`.
+
+`banco.sh` usa ahora por defecto el `nacal.sty` instalado como «congelado»
+(antes, una copia de la v1.3 en `sty/congelado`, ya borrada). Para borrar en
+`~/temporal` hay que dar rutas literales: el `rm -rf` con variables lo
+bloquea una comprobación de seguridad.
+
+## `xcolor` (decidido el 20/11/2026)
+
+`nacal.sty` carga `xcolor` pero ya no lo usa: lo necesitaba `\ColorA`, que
+hoy está en `v1/nacal-econometria.sty`, `ectrnot` y `alprobnot`, y ninguno
+lo carga por su cuenta. Decisiones de Marcos:
+- **No quitar `xcolor` de `nacal`**: rompería los documentos que usan
+  `\color` sin cargarlo, y no se gana nada.
+- En la **próxima versión real** de `ectrnot` y de `alprobnot`, añadirles
+  `\RequirePackage{xcolor}` (sin efecto visible). No sacar versiones solo
+  para esto. Anotado en el `README.org` de `ectrnot`; para `alprobnot`,
+  incluirlo en el siguiente encargo al libro que toque ese fichero.
+
+## Las cuatro pruebas de regresión (desde el 21/11/2026)
+
+Todas en `pruebas/`, todas sobre copias en `~/temporal/nacal-banco/` y con
+la misma forma (`instantanea`, `generar DIR NOMBRE`, `comparar A B`):
+
+| Guion | Qué compila | Referencia |
+|---|---|---|
+| `banco.sh` | 238 documentos: libro, Matemáticas II, exámenes, Econometría, figuras (`pdflatex`, `xelatex`) | `ref2` |
+| `banco-manim.sh` | 2 155 fórmulas de los vídeos (`latex`, DVI) | `manim/ref2` |
+| `banco-amc.sh` | los seis exámenes AMC más recientes (`lualatex`) | `amc/ref2` |
+| `banco-qbank.sh` | un banco de preguntas entero, XML y PDF (lento: 45 a 90 min) | la generación anterior |
+
+Antes de instalar una versión de `nacal`: las tres primeras (unos 5 minutos
+en total con `JOBS=6`); la cuarta, si el cambio puede afectar a Moodle o si
+Marcos lo pide. `banco-amc.sh` solo copia las fuentes de los exámenes:
+nunca escaneos, notas ni datos de alumnos. Sustituye al guion suelto de
+`~/temporal/nacal-guiones-v23/`.
+
+`qbank-PEconometria` entero (21/11/2026): generado con la v2.2 y la v2.3
+sobre una copia congelada, 733 ficheros idénticos. Cada generación tarda
+unos 90 minutos. Con esto, la v2.3 está probada contra todo lo que se ha
+podido compilar aquí; falta el flujo real de Marcos y otra versión de LaTeX.
+
+## Web del paquete (28/11/2026)
+
+`https://mbujosab.github.io/nacal-latex-package/`: GitHub Pages sirve la
+rama `main` desde la raíz (`index.html` y `.nojekyll`). Como `main` solo
+recibe `master` al etiquetar una versión o al fusionarla a propósito, la
+web ofrece el `nacal.sty` y el `nacal.pdf` de `main`, no el trabajo a
+medias. `index.html` está escrito a mano según el modelo de `nacallib` y
+las reglas «Aspecto común de las webs» del fichero de coordinación: una
+sola hoja de estilo (`https://mbujosab.github.io/css/algebra-lineal.css`),
+ningún estilo propio y la barra común. Si la barra cambia (llega un
+encargo), se cambia aquí igual. Un cambio en `index.html` no se ve en la
+web hasta fusionar `master` en `main` y subirla.
