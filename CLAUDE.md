@@ -654,7 +654,7 @@ web hasta fusionar `master` en `main` y subirla.
 Encargo de los vídeos (`encargo-macros-para-mathjax-desde-los-videos.md`):
 `nacal-mathjax.js`, en la raíz, define en MathJax 3 y 4 las macros que
 usan las páginas de los vídeos (17) y los Notebooks (3 más, añadidas el
-mismo día) y aquellas de las que dependen: 48 en total. **Es un fichero
+mismo día) y aquellas de las que dependen: 51 en total desde el 29/11 (`\eleVRpE` y `\elemLpE`, encargo de los Notebooks). **Es un fichero
 generado**: `make mathjax` (`mathjax/genera.mjs`) lee firma y cuerpo de cada
 macro de `nacal.sty` y los mete en `mathjax/plantilla.js`, que lleva un
 intérprete pequeño de xparse (asterisco, opcionales, `\IfBooleanTF`,

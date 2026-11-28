@@ -81,8 +81,8 @@ comandos que haya dentro (=\alpha= se queda como está).
 
 * Qué comandos define
 
-Los de =macros.txt= (hoy 20: los que usan las páginas de los vídeos y los
-Notebooks) y los del paquete de los que dependen; en total 48. En la consola del navegador,
+Los de =macros.txt= (hoy 22: los que usan las páginas de los vídeos y los
+Notebooks) y los del paquete de los que dependen; en total 51. En la consola del navegador,
 =nacalMathJax.macros= da la lista y =nacalMathJax.version= la versión de
 =nacal.sty= de la que salen.
 
