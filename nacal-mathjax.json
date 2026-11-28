@@ -1,0 +1,341 @@
+{
+ "version": "2026/11/20 v2.3",
+ "descripcion": "Macros del paquete nacal para MathJax. Reglas: https://github.com/mbujosab/nacal-latex-package/blob/main/mathjax/LEEME.org",
+ "caja": {
+  "nacalmin": "minusculas",
+  "nacalmay": "mayusculas"
+ },
+ "macros": {
+  "Dim": {
+   "firma": [
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\mathop{#1}\\limits_{\\scriptscriptstyle #2\\times#3}"
+  },
+  "LRidx": {
+   "firma": [
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "{\\LRidxE{#1}{#2}{#3}{}}"
+  },
+  "LRidxE": {
+   "firma": [
+    "m",
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\leftidx{_{#2}^{}}{{#1}}{_{#3}^{#4}}"
+  },
+  "Lidx": {
+   "firma": [
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\LidxE {#1}{#2}{}"
+  },
+  "LidxE": {
+   "firma": [
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "{\\leftidx{_{#2}^{}}{{#1}}{_{ }^{#3}}}"
+  },
+  "Mat": {
+   "firma": [
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\Ridx{\\boldsymbol{\\mathsf{\\nacalmay{#2}}}}{#1}"
+  },
+  "MatP": {
+   "firma": [
+    "s",
+    "o",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Parentesis*{\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}} {\\Parentesis {\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}}"
+  },
+  "MatT": {
+   "firma": [
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\RidxE{\\Mat{#2}}{#1}{\\T}"
+  },
+  "MatTpE": {
+   "firma": [
+    "s",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\RidxEpE*{\\Mat{#3}}{#2}{\\T}} {\\RidxEpE*{\\Mat{#3}}{#2}{\\T}}"
+  },
+  "Matdim": {
+   "firma": [
+    "o",
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\Dim{\\Mat[#1]{#2}}{#3}{#4}"
+  },
+  "Matp": {
+   "firma": [
+    "s",
+    "o",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\parentesis*{\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}} {\\parentesis {\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}}"
+  },
+  "Parentesis": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\left( #2 \\right)} { \\Big( #2 \\Big)}"
+  },
+  "R": {
+   "firma": [
+    "O"
+   ],
+   "cuerpo": "{\\Rr}^{#1}"
+  },
+  "Ridx": {
+   "firma": [
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\RidxE {#1}{#2}{}"
+  },
+  "RidxE": {
+   "firma": [
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "{{#1}_{#2}^{#3}}"
+  },
+  "RidxEpE": {
+   "firma": [
+    "s",
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\parentesis*{\\RidxE{#2}{#3}{#4}}} {\\parentesis {\\RidxE{#2}{#3}{#4}}}"
+  },
+  "Rr": {
+   "firma": [],
+   "cuerpo": "{\\mathbb{R}}"
+  },
+  "T": {
+   "firma": [],
+   "cuerpo": "\\intercal"
+  },
+  "Trans": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\RidxE{#2\\big.}{}{\\T} } {\\RidxE{#2}{}{\\T} }"
+  },
+  "TransP": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Trans{{\\Parentesis*{#2}}}} {\\Trans{{\\Parentesis {#2}}}}"
+  },
+  "Vect": {
+   "firma": [
+    "O",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\RidxE{\\boldsymbol{\\nacalmin{#3}}}{#1}{\\boldsymbol{#2}}"
+  },
+  "VectC": {
+   "firma": [
+    "o",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfNoValueTF{#1} {\\elemR {\\Mat {#2}}{#3}} {\\elemRp*{\\Mat[#1]{#2}}{#3}}"
+  },
+  "VectCpE": {
+   "firma": [
+    "s",
+    "o",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\elemRpE*{\\IfNoValueTF{#2} {\\Mat {#3}} {\\Matp*[#2]{#3}}}{#4}} {\\elemRpE {\\IfNoValueTF{#2} {\\Mat {#3}} {\\Matp*[#2]{#3}}}{#4}}"
+  },
+  "VectF": {
+   "firma": [
+    "o",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfNoValueTF{#1} {\\elemL {\\Mat {#2}}{#3}} {\\elemLp*{\\Mat[#1]{#2}}{#3}}"
+  },
+  "VectTC": {
+   "firma": [
+    "o",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfNoValueTF{#1} {\\elemR {\\MatTpE* {#2}}{#3}} {\\elemRp*{\\MatT[#1]{#2}}{#3}}"
+  },
+  "VectTF": {
+   "firma": [
+    "o",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfNoValueTF{#1} {\\elemL {\\MatTpE* {#2}}{#3}} {\\elemLp*{\\MatT[#1]{#2}}{#3}}"
+  },
+  "eleM": {
+   "firma": [
+    "o",
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\elemLR {\\IfNoValueTF{#1} {\\Mat {#2}} {\\MatP*[#1]{#2}} }{#3}{#4}"
+  },
+  "eleMT": {
+   "firma": [
+    "o",
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\elemLRP*{\\MatT[#1]{#2}}{#3}{#4}"
+  },
+  "eleVL": {
+   "firma": [
+    "o",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfNoValueTF{#1} {\\elemL {\\Vect {#2}}{#3}} {\\elemLP*{\\Vect[#1]{#2}}{#3}}"
+  },
+  "eleVR": {
+   "firma": [
+    "o",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfNoValueTF{#1} {\\elemR {\\Vect {#2}}{#3}} {\\elemRP*{\\Vect[#1]{#2}}{#3}}"
+  },
+  "elemL": {
+   "firma": [
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\Lidx{#1}{\\getitemL{#2}}"
+  },
+  "elemLP": {
+   "firma": [
+    "s",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\elemL{\\Parentesis*{#2}}{#3}} {\\elemL{\\Parentesis {#2}}{#3}}"
+  },
+  "elemLR": {
+   "firma": [
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\LRidx{#1}{\\getitemL{#2}}{\\getitemR{#3}}"
+  },
+  "elemLRP": {
+   "firma": [
+    "s",
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\elemLR{\\Parentesis*{#2}}{#3}{#4}} {\\elemLR{\\Parentesis {#2}}{#3}{#4}}"
+  },
+  "elemLp": {
+   "firma": [
+    "s",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\elemL{\\parentesis*{#2}}{#3}} {\\elemL{\\parentesis {#2}}{#3}}"
+  },
+  "elemR": {
+   "firma": [
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\Ridx{#1}{\\getitemR{#2}}"
+  },
+  "elemRP": {
+   "firma": [
+    "s",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\elemR{\\Parentesis*{#2}}{#3}} {\\elemR{\\Parentesis {#2}}{#3}}"
+  },
+  "elemRp": {
+   "firma": [
+    "s",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\elemR{\\parentesis*{#2}}{#3}} {\\elemR{\\parentesis {#2}}{#3}}"
+  },
+  "elemRpE": {
+   "firma": [
+    "s",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\parentesis*{\\elemR{#2}{#3}}} {\\parentesis {\\elemR{#2}{#3}}}"
+  },
+  "getItem": {
+   "firma": [],
+   "cuerpo": "\\boldsymbol{\\mid}"
+  },
+  "getitemL": {
+   "firma": [
+    "m"
+   ],
+   "cuerpo": "{#1} \\getItem"
+  },
+  "getitemR": {
+   "firma": [
+    "m"
+   ],
+   "cuerpo": "\\getItem {#1}"
+  },
+  "leftidx": {
+   "firma": [
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "{\\vphantom{#2}}#1#2#3"
+  },
+  "parentesis": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 { ( #2 ) } { \\big( #2 \\big)}"
+  }
+ }
+}

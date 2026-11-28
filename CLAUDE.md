@@ -648,3 +648,32 @@ sola hoja de estilo (`https://mbujosab.github.io/css/algebra-lineal.css`),
 ningún estilo propio y la barra común. Si la barra cambia (llega un
 encargo), se cambia aquí igual. Un cambio en `index.html` no se ve en la
 web hasta fusionar `master` en `main` y subirla.
+
+## Macros para MathJax (28/11/2026)
+
+Encargo de los vídeos (`encargo-macros-para-mathjax-desde-los-videos.md`):
+`nacal-mathjax.js`, en la raíz, define en MathJax 3 y 4 las 17 macros que
+usan las páginas de los vídeos y las 27 de las que dependen. **Es un fichero
+generado**: `make mathjax` (`mathjax/genera.mjs`) lee firma y cuerpo de cada
+macro de `nacal.sty` y los mete en `mathjax/plantilla.js`, que lleva un
+intérprete pequeño de xparse (asterisco, opcionales, `\IfBooleanTF`,
+`\IfNoValueTF`, cambio de caja). Marcos aprobó empezar por las 17; la lista
+está en `mathjax/macros.txt`. Descripción, ajustes a mano y diferencias con
+LaTeX en `mathjax/LEEME.org`.
+
+- **Regenerarlo con cada versión nueva de `nacal`**, antes de etiquetar, y
+  pasar `mathjax/prueba.mjs` (necesita `npm install mathjax@3` en una
+  carpeta aparte; ver `LEEME.org`).
+- Se sirve desde la web del paquete: no se ve hasta fusionar `master` en
+  `main` y subirla.
+- El makefile sale del org: el objetivo `mathjax` está en los dos.
+- Para probar una página real sin publicarla: copiarla, poner el
+  `<script src="nacal-mathjax.js">` en la cabecera y volcarla con
+  `google-chrome --headless --virtual-time-budget=15000 --dump-dom`; los
+  errores de MathJax llevan `color="red"`.
+- Para los Notebooks (`encargo-macros-para-mathjax-desde-los-notebooks.md`),
+  que no pueden cargar un `<script>`: `nacal-mathjax.json` (lo escribe el
+  mismo `make mathjax`) y `mathjax/expande.py`, que sustituye cada macro por
+  su definición. La prueba exige que lo expandido se componga igual que con
+  el `.js`: si se cambia una regla en `plantilla.js`, cambiarla también en
+  `expande.py` y en la lista de reglas de `LEEME.org`.

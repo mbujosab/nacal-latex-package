@@ -1,0 +1,149 @@
+#+TITLE: Las macros de nacal para MathJax
+#+LANGUAGE: es
+
+* Qué es
+
+=nacal-mathjax.js= (en la raíz del repositorio) define en MathJax los
+comandos del paquete =nacal=, para que una página web pueda llevar
+fórmulas como =\(\eleMT{A}{i}{j}=\eleM{A}{j}{i}\)=. Vale para MathJax 3 y 4.
+
+Se publica en
+https://mbujosab.github.io/nacal-latex-package/nacal-mathjax.js
+
+* Cómo se usa
+
+Una línea en la cabecera de la página, *antes* de la que carga MathJax:
+
+#+begin_src html
+<script src="https://mbujosab.github.io/nacal-latex-package/nacal-mathjax.js"></script>
+#+end_src
+
+Da igual que vaya antes o después de la configuración de la página
+(=window.MathJax = {...}=): el fichero la completa, no la sustituye. En un
+fichero de Org basta con
+
+#+begin_src org
+,#+HTML_HEAD: <script src="https://mbujosab.github.io/nacal-latex-package/nacal-mathjax.js"></script>
+#+end_src
+
+Si se carga después de MathJax no hace nada y deja un aviso en la consola
+del navegador.
+
+* Donde no se puede cargar un =<script>=: el fichero de datos
+
+En un Notebook de Jupyter la página no puede cambiar la configuración de
+MathJax. Para eso están las mismas definiciones como datos, en
+https://mbujosab.github.io/nacal-latex-package/nacal-mathjax.json
+y un programa, =expande.py=, que con ellas sustituye en una fórmula cada
+macro de =nacal= por su definición, hasta dejar solo comandos que MathJax
+conoce de fábrica:
+
+#+begin_src python
+from expande import Expansor
+e = Expansor('nacal-mathjax.json')
+e.expande(r'\TransP*{\MatT{A}}=\Mat{A}')
+# '{{{\left( {{{{\boldsymbol{\mathsf{A}}}}}^{\intercal}} \right)}}^{\intercal}} ={{\boldsymbol{\mathsf{A}}}}'
+#+end_src
+
+=expande.py= solo usa la biblioteca estándar de Python y se puede copiar
+a otro proyecto. La prueba comprueba que lo que sale de él se compone
+exactamente igual que con =nacal-mathjax.js=.
+
+El fichero de datos lleva =version= (la de =nacal.sty=), =macros= y =caja=.
+Cada macro tiene:
+
+- =firma=: un elemento por argumento, como en =xparse=: ="s"= (asterisco
+  opcional), ="o"= (opcional entre corchetes, sin valor por defecto),
+  ="O..."= (opcional; lo que sigue a la O es su valor por defecto, que
+  puede ser vacío) y ="m"= (obligatorio: un grupo entre llaves, un comando
+  o un solo carácter).
+- =cuerpo=: el texto por el que se sustituye, con =#1=, =#2=… en el lugar
+  de los argumentos, contados como en la firma (el asterisco también
+  cuenta).
+
+Reglas para aplicarlas, en este orden (son las de =expande.py=):
+
+1. Leer los argumentos según la firma.
+2. Resolver las condiciones del cuerpo: =\IfBooleanTF#n{A}{B}= es A si
+   hubo asterisco y B si no; =\IfNoValueTF{#n}{A}{B}= es A si el opcional
+   ="o"= no se dio y B si se dio.
+3. Sustituir =#n= por el argumento. Un opcional ="o"= ausente se
+   sustituye por la marca =-NoValue-=; la macro que reciba esa marca en un
+   opcional lo trata como ausente (así pasa =xparse= un opcional de una
+   macro a otra). Si =#n= va pegado a un comando (=\times#3=) y el
+   argumento empieza por letra, se pone un espacio en medio.
+4. Quitar =\boldsymbol{}= y los índices vacíos =_{}= y =^{}=.
+5. Repetir con las macros que aparezcan en el resultado.
+
+Las dos macros de =caja= (=\nacalmin=, =\nacalmay=) tienen un argumento y
+lo devuelven en minúsculas o en mayúsculas, sin tocar los nombres de los
+comandos que haya dentro (=\alpha= se queda como está).
+
+* Qué comandos define
+
+Los de =macros.txt= (hoy, los 17 que usan las páginas de los vídeos) y los
+del paquete de los que dependen; en total 44. En la consola del navegador,
+=nacalMathJax.macros= da la lista y =nacalMathJax.version= la versión de
+=nacal.sty= de la que salen.
+
+Admiten lo mismo que en LaTeX: asterisco (=\TransP*{...}=), argumentos
+opcionales (=\R[n]=, =\Vect[i][2]{a}=) y cambio de caja (=\Mat{a}= imprime
+una A).
+
+Un comando del paquete que no esté en la lista sale en rojo, como
+cualquier comando que MathJax no conoce.
+
+* Cómo se genera
+
+#+begin_src sh
+make mathjax        # o: node mathjax/genera.mjs
+#+end_src
+
+=genera.mjs= lee de =nacal.sty= la firma y el cuerpo de cada comando
+(=\NewDocumentCommand=) y los copia en =plantilla.js=, que lleva un
+intérprete pequeño de esas definiciones; de ahí sale =nacal-mathjax.js=.
+Escribe también =nacal-mathjax.json=. No hay una segunda definición
+escrita a mano: si el paquete cambia, se regenera y queda al día.
+
+Lo único escrito a mano son los =AJUSTES= de =genera.mjs=, para lo que
+MathJax no tiene:
+
+- =\RidxE=: en el paquete compone antes el argumento en una caja.
+- =\leftidx=: es de otro paquete de LaTeX.
+- El cambio de caja (=\nacal@min=, =\nacal@may=) lo hace =plantilla.js=.
+
+*Hay que regenerarlo con cada versión nueva del paquete*, antes de
+etiquetarla.
+
+* Cómo se añaden comandos
+
+Añadir el nombre a =macros.txt=, =make mathjax= y pasar la prueba. Si el
+comando usa algo que MathJax no tiene (fuentes de =mathabx=, =\vv=, el
+dibujo de =\concat=), el generador o la prueba lo dicen, y hace falta un
+ajuste nuevo.
+
+* Cómo se prueba
+
+Hace falta MathJax de =npm= en alguna carpeta (no se guarda en el
+repositorio):
+
+#+begin_src sh
+mkdir -p ~/temporal/nacal-mathjax && cd ~/temporal/nacal-mathjax
+npm init -y && npm install mathjax@3
+node RUTA/mathjax/prueba.mjs ~/temporal/nacal-mathjax salida.html
+#+end_src
+
+Compone las fórmulas de =ejemplos.txt= y una llamada a cada comando en
+todas sus variantes; falla si MathJax da algún error o si la fórmula
+pasada por =expande.py= no se compone igual. =salida.html= sirve
+para mirar el resultado en el navegador y compararlo con LaTeX.
+
+* Diferencias con LaTeX
+
+- Los tipos de letra son los de MathJax, no los del documento.
+- Los subíndices y exponentes vacíos que deja el paquete, y la negrita
+  vacía, se quitan (MathJax les reserva un hueco que LaTeX no deja). La altura de algunos
+  subíndices puede variar en décimas de punto.
+- =\left(= y =\right)= crecen según las reglas de MathJax, que a veces dan
+  un paréntesis un paso mayor que LaTeX.
+- La opción =avisacaja= no existe aquí.

@@ -1,0 +1,28 @@
+# Fórmulas de prueba, una por línea: las de las páginas de los vídeos
+# (encargo del 28/11/2026) y variantes con asterisco y con opcionales.
+\Mat{A}=[\Vect{a};\Vect{b};\Vect{c};]
+\Vect{a}+\Vect{0}=\Vect{a}
+\MatT{A}
+\eleM{A}{2}{1}
+\elemRp{\VectF{A}{2}}{1}
+\elemLp{\VectC{A}{1}}{2}
+\VectC{A}{1}
+\VectF{A}{2}
+\TransP*{\MatT{A}}=\Mat{A}
+\TransP{\MatT{A}}=\Mat{A}
+\eleMT{A}{i}{j}=\eleM{A}{j}{i}
+0=\eleVR{0}{i}
+\Matdim{A}{2}{3}\neq\Matdim{B}{3}{2}
+\VectTC{A}{i}=\VectF{A}{i}
+\eleVL{a}{i}=\eleVR{a}{i}
+\elemRp{\VectTF{A}{i}}{j}
+\elemRp{-\Mat{A}}{j}=-\VectCpE{A}{j}
+\R[n]\quad\R\quad\R[m\times n]
+\Vect[i]{a}\quad\Vect[i][2]{a}\quad\Mat[2]{A}\quad\MatT[k]{B}
+\eleVR[i]{a}{j}\quad\eleVL[i]{a}{j}\quad\eleM[k]{A}{i}{j}\quad\eleMT[k]{A}{i}{j}
+\VectC[k]{A}{j}\quad\VectF[k]{A}{i}\quad\VectTC[k]{A}{j}\quad\VectTF[k]{A}{i}
+\VectCpE*{A}{j}\quad\VectCpE[k]{A}{j}\quad\Matdim[k]{A}{m}{n}
+\elemRp*{\Mat{A}+\Mat{B}}{j}\quad\elemLp*{\Mat{A}\Mat{B}}{i}
+\Vect{A}\quad\Mat{a}\quad\Vect{\alpha}\quad\Mat{\Lambda}
+\frac{\eleM{A}{i}{j}}{\eleVR{b}{k}}\quad x_{\eleVR{a}{i}}
+\Mat A\Vect x=\Vect b\quad\eleVR a i\quad\Vect \alpha

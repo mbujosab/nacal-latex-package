@@ -7,3 +7,9 @@ ficheros:
 	pdflatex  -interaction batchmode nacal.dtx
 	pdflatex  -interaction batchmode nacal.dtx
 	pdflatex  -interaction batchmode nacal.dtx
+
+# Macros del paquete para MathJax (webs): regenera nacal-mathjax.js a
+# partir de nacal.sty. Ver mathjax/LEEME.org
+.PHONY: mathjax
+mathjax:
+	node mathjax/genera.mjs

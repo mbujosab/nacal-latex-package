@@ -1,0 +1,20 @@
+# Macros de nacal que se ofrecen a MathJax (una por línea).
+# genera.mjs añade por su cuenta las macros de nacal.sty de las que dependen.
+# Tras cambiar esta lista: make mathjax
+Mat
+Vect
+MatT
+eleM
+elemRp
+elemLp
+VectC
+VectF
+TransP
+eleMT
+eleVR
+Matdim
+VectTC
+eleVL
+VectTF
+VectCpE
+R
