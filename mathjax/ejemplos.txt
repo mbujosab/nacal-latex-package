@@ -29,3 +29,5 @@
 2\elemRPE{\Vect{a}}{3}\quad\Mat{M}\elemRPE{\Mat{I}}{\boldsymbol{\alpha}}
 \elemLPE{\Mat{I}}{\boldsymbol{\beta}}\Mat{M}\quad\elemLPE*{\Mat{I}}{i}\quad\elemRPE*{\Mat{I}}{j}
 \eleVRPE{a}{3}+\eleVRPE{b}{3}\quad\eleVRPE*{a}{3}\quad\eleVRPE[i]{a}{3}\quad\eleVRPE*[i]{a}{3}
+\eleVRpE{a}{3}+\eleVRpE{b}{3}\quad\eleVRpE*{a}{3}\quad\eleVRpE[i]{a}{3}\quad\eleVRpE*[i]{a}{3}
+\elemLpE{\Mat{I}}{\boldsymbol{\beta}}\Mat{M}\quad\elemLpE*{\Mat{I}}{i}\quad\elemRpE{\Mat{I}}{j}
