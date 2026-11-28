@@ -26,3 +26,6 @@
 \Vect{A}\quad\Mat{a}\quad\Vect{\alpha}\quad\Mat{\Lambda}
 \frac{\eleM{A}{i}{j}}{\eleVR{b}{k}}\quad x_{\eleVR{a}{i}}
 \Mat A\Vect x=\Vect b\quad\eleVR a i\quad\Vect \alpha
+2\elemRPE{\Vect{a}}{3}\quad\Mat{M}\elemRPE{\Mat{I}}{\boldsymbol{\alpha}}
+\elemLPE{\Mat{I}}{\boldsymbol{\beta}}\Mat{M}\quad\elemLPE*{\Mat{I}}{i}\quad\elemRPE*{\Mat{I}}{j}
+\eleVRPE{a}{3}+\eleVRPE{b}{3}\quad\eleVRPE*{a}{3}\quad\eleVRPE[i]{a}{3}\quad\eleVRPE*[i]{a}{3}
