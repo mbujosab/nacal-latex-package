@@ -3,6 +3,26 @@
 Cada versión tiene una etiqueta git con el mismo nombre (`v1.3.1`, `v1.4`…).
 En `~/texmf` solo se instalan versiones etiquetadas.
 
+## Macros para MathJax (2026-11-28)
+
+No es una versión del paquete: `nacal.sty` no cambia. Sale de dos encargos, de
+las sesiones de los vídeos y de los Notebooks: en las webs exportadas con Org, MathJax no conocía
+los comandos del paquete y mostraba un error en lugar de la fórmula.
+
+- `nacal-mathjax.js`: define en MathJax 3 y 4 las 17 macros que usan hoy las
+  páginas de los vídeos y las 27 del paquete de las que dependen. Admite
+  asterisco, opcionales y cambio de caja, como el paquete.
+- Se genera con `make mathjax` (`mathjax/genera.mjs`) leyendo la firma y el
+  cuerpo de cada macro de `nacal.sty`: no hay definiciones escritas a mano
+  que se puedan desfasar, salvo dos ajustes (`\RidxE` y `\leftidx`).
+- `nacal-mathjax.json`: las mismas definiciones como fichero de datos
+  (encargo de los Notebooks, donde no se puede cargar un `<script>`), y
+  `mathjax/expande.py`, que con ellas sustituye cada macro por su definición.
+- Pruebas: `mathjax/prueba.mjs` (26 fórmulas y 82 llamadas, sin errores con
+  MathJax 3.2.2 y 4.1.3, e idénticas pasadas por `expande.py`); ocho páginas de los vídeos en Chrome, de 98
+  errores a ninguno; comparación a ojo con lo que compone LaTeX.
+- Descripción y diferencias con LaTeX en `mathjax/LEEME.org`.
+
 ## v2.3 (2026-11-20)
 
 Compilación más rápida, sin cambio visible. Sale de una pregunta de Marcos:

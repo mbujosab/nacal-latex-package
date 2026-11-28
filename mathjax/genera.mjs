@@ -1,0 +1,144 @@
+// Genera ../nacal-mathjax.js y ../nacal-mathjax.json a partir de ../nacal.sty.
+//
+//   node mathjax/genera.mjs          (o: make mathjax)
+//
+// Lee de nacal.sty la firma y el cuerpo de las macros de macros.txt y de
+// todas las macros del paquete de las que dependen, y los mete en
+// plantilla.js. Así las definiciones para MathJax son las del paquete y no
+// se desfasan. Lo único escrito a mano son los AJUSTES de abajo: las pocas
+// macros cuyo cuerpo usa cosas de TeX que MathJax no tiene.
+
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const aqui = dirname(fileURLToPath(import.meta.url));
+const raiz = join(aqui, '..');
+
+// nombre: [firma de xparse, cuerpo]. Sustituyen a lo que diga nacal.sty.
+const AJUSTES = {
+  // En el paquete compone antes el argumento en una caja (por las familias
+  // matemáticas); el resultado visible es este.
+  RidxE: ['mmm', '{{#1}_{#2}^{#3}}'],
+  // Del paquete leftidx, que MathJax no tiene.
+  leftidx: ['mmm', '{\\vphantom{#2}}#1#2#3'],
+};
+// Comandos internos (con @, que MathJax no admite en un nombre) y el nombre
+// con el que los define plantilla.js.
+const INTERNOS = { 'nacal@min': 'nacalmin', 'nacal@may': 'nacalmay' };
+
+// Grupo entre llaves que empieza (tras blancos) en p: [contenido, fin].
+function grupo(s, p) {
+  while (/\s/.test(s[p])) p++;
+  if (s[p] !== '{') return null;
+  let nivel = 0, i = p;
+  for (; i < s.length; i++) {
+    if (s[i] === '\\') i++;
+    else if (s[i] === '{') nivel++;
+    else if (s[i] === '}' && --nivel === 0) break;
+  }
+  return [s.slice(p + 1, i), i + 1];
+}
+
+// Quita \comando{...} dejando el contenido, y \xspace.
+function limpia(cuerpo) {
+  let s = cuerpo, p;
+  while ((p = s.indexOf('\\ensuremath')) >= 0) {
+    const g = grupo(s, p + '\\ensuremath'.length);
+    if (!g) throw new Error('\\ensuremath sin argumento en: ' + cuerpo);
+    s = s.slice(0, p) + ' ' + g[0] + ' ' + s.slice(g[1]);
+  }
+  s = s.replace(/\\xspace(?![a-zA-Z])/g, '');
+  // \nacal@min{\Macro}{texto}: el primer argumento (quién llama, para los
+  // avisos de avisacaja) no hace falta en MathJax y se quita.
+  for (const [de, a] of Object.entries(INTERNOS)) {
+    while ((p = s.indexOf('\\' + de)) >= 0) {
+      const g = grupo(s, p + de.length + 1);
+      if (!g) throw new Error('\\' + de + ' sin argumento en: ' + cuerpo);
+      s = s.slice(0, p) + '\\' + a + s.slice(g[1]);
+    }
+  }
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+// Firma de xparse → lista: 's', 'o', 'm', 'O' + valor por defecto.
+function firma(s) {
+  const r = [];
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (/\s/.test(c)) continue;
+    if (c === 's' || c === 'o' || c === 'm') r.push(c);
+    else if (c === 'O') {
+      const g = grupo(s, i + 1);
+      r.push('O' + g[0]);
+      i = g[1] - 1;
+    } else throw new Error('firma de xparse no admitida: ' + s);
+  }
+  return r;
+}
+
+// --- Todas las \NewDocumentCommand de nacal.sty ---------------------------
+const sty = readFileSync(join(raiz, 'nacal.sty'), 'utf8');
+const sinComentarios = sty.replace(/(^|[^\\])%.*$/gm, '$1');
+const version = (sty.match(/\\ProvidesPackage\{nacal\}\s*\[(\S+\s+v[\d.]+)/) || [])[1];
+if (!version) throw new Error('no encuentro la versión en nacal.sty');
+
+const paquete = {};
+const re = /\\NewDocumentCommand\s*\{?\s*\\([a-zA-Z@]+)\s*\}?/g;
+let m;
+while ((m = re.exec(sinComentarios))) {
+  const f = grupo(sinComentarios, re.lastIndex);
+  const c = f && grupo(sinComentarios, f[1]);
+  if (!c) throw new Error('no entiendo la definición de \\' + m[1]);
+  paquete[m[1]] = [f[0], c[0]];
+}
+
+// --- Las pedidas y aquello de lo que dependen ----------------------------
+const pedidas = readFileSync(join(aqui, 'macros.txt'), 'utf8')
+  .split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+
+const defs = {};
+const enCurso = new Set();
+function incluye(nombre, quien) {
+  if (defs[nombre]) return;
+  if (enCurso.has(nombre)) throw new Error(`dependencia circular: \\${nombre} (desde \\${quien})`);
+  const origen = AJUSTES[nombre] || paquete[nombre];
+  if (!origen) throw new Error(`\\${nombre} no está definida en nacal.sty con \\NewDocumentCommand`);
+  enCurso.add(nombre);
+  const cuerpo = AJUSTES[nombre] ? origen[1] : limpia(origen[1]);
+  for (const [, cs] of cuerpo.matchAll(/\\([a-zA-Z]+)/g)) {
+    if (AJUSTES[cs] || paquete[cs]) incluye(cs, nombre);
+  }
+  if (/\\[a-zA-Z]*@/.test(cuerpo)) {
+    throw new Error(`\\${nombre} usa un comando interno (con @) sin ajuste: ${cuerpo}`);
+  }
+  enCurso.delete(nombre);
+  defs[nombre] = [firma(origen[0]), cuerpo];
+}
+for (const n of pedidas) incluye(n, 'macros.txt');
+
+// --- Salida ---------------------------------------------------------------
+const nombres = Object.keys(defs).sort();
+const datos = '{\n' + nombres.map(n =>
+  '    ' + JSON.stringify(n) + ': ' + JSON.stringify(defs[n])).join(',\n') + '\n  }';
+const salida = readFileSync(join(aqui, 'plantilla.js'), 'utf8')
+  .split('__VERSION__').join(version)
+  .replace('__DATOS__', () => datos);
+writeFileSync(join(raiz, 'nacal-mathjax.js'), salida);
+
+// Las mismas definiciones como fichero de datos (para quien no puede cargar
+// un <script>, como los Notebooks). Las reglas para aplicarlas están en
+// LEEME.org y, programadas, en expande.py.
+const json = {
+  version,
+  descripcion: 'Macros del paquete nacal para MathJax. Reglas: ' +
+    'https://github.com/mbujosab/nacal-latex-package/blob/main/mathjax/LEEME.org',
+  caja: { nacalmin: 'minusculas', nacalmay: 'mayusculas' },
+  macros: Object.fromEntries(nombres.map(n => [n, { firma: defs[n][0], cuerpo: defs[n][1] }])),
+};
+writeFileSync(join(raiz, 'nacal-mathjax.json'), JSON.stringify(json, null, 1) + '\n');
+
+const auxiliares = nombres.filter(n => !pedidas.includes(n));
+console.log(`nacal-mathjax.js: ${nombres.length} macros de nacal ${version}`);
+console.log(`  pedidas (${pedidas.length}): ${pedidas.join(' ')}`);
+console.log(`  de las que dependen (${auxiliares.length}): ${auxiliares.join(' ')}`);
