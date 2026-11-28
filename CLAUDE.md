@@ -47,8 +47,9 @@ otra rama del disco: usa siempre la ruta completa, no `../coordinacion`.
   `respuesta-desde-el-libro.md`) se movieron a `para-nacaltex/`; siguen en
   el historial de git de este repositorio, que no se reescribe.
 - Las reglas de coordinación entre el libro, el módulo de Python, el
-  material de clase, los vídeos y los Notebooks están en
-  `coordinacion-entre-repositorios.md` de cada uno de esos repositorios: el
+  material de clase, los vídeos y los Notebooks están en una sola copia,
+  `~/SynologyDrive/ReposGH/Docencia/coordinacion/coordinacion-entre-repositorios.md`
+  (desde el 27/11/2026 ya no se copia en cada repositorio): el
   libro manda en qué notación se usa y este paquete en cómo se compone. Las
   cautelas de este fichero (banco de pruebas, versiones etiquetadas) siguen
   mandando aquí.
@@ -634,3 +635,16 @@ nunca escaneos, notas ni datos de alumnos. Sustituye al guion suelto de
 sobre una copia congelada, 733 ficheros idénticos. Cada generación tarda
 unos 90 minutos. Con esto, la v2.3 está probada contra todo lo que se ha
 podido compilar aquí; falta el flujo real de Marcos y otra versión de LaTeX.
+
+## Web del paquete (28/11/2026)
+
+`https://mbujosab.github.io/nacal-latex-package/`: GitHub Pages sirve la
+rama `main` desde la raíz (`index.html` y `.nojekyll`). Como `main` solo
+recibe `master` al etiquetar una versión o al fusionarla a propósito, la
+web ofrece el `nacal.sty` y el `nacal.pdf` de `main`, no el trabajo a
+medias. `index.html` está escrito a mano según el modelo de `nacallib` y
+las reglas «Aspecto común de las webs» del fichero de coordinación: una
+sola hoja de estilo (`https://mbujosab.github.io/css/algebra-lineal.css`),
+ningún estilo propio y la barra común. Si la barra cambia (llega un
+encargo), se cambia aquí igual. Un cambio en `index.html` no se ve en la
+web hasta fusionar `master` en `main` y subirla.
