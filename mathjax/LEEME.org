@@ -81,8 +81,8 @@ comandos que haya dentro (=\alpha= se queda como está).
 
 * Qué comandos define
 
-Los de =macros.txt= (hoy, los 17 que usan las páginas de los vídeos) y los
-del paquete de los que dependen; en total 44. En la consola del navegador,
+Los de =macros.txt= (hoy 20: los que usan las páginas de los vídeos y los
+Notebooks) y los del paquete de los que dependen; en total 48. En la consola del navegador,
 =nacalMathJax.macros= da la lista y =nacalMathJax.version= la versión de
 =nacal.sty= de la que salen.
 
@@ -145,5 +145,6 @@ para mirar el resultado en el navegador y compararlo con LaTeX.
   vacía, se quitan (MathJax les reserva un hueco que LaTeX no deja). La altura de algunos
   subíndices puede variar en décimas de punto.
 - =\left(= y =\right)= crecen según las reglas de MathJax, que a veces dan
-  un paréntesis un paso mayor que LaTeX.
+  un paréntesis un paso mayor o menor que LaTeX (con subíndices dentro,
+  LaTeX suele darlo mayor: =\elemRPE*{\Mat{I}}{j}=).
 - La opción =avisacaja= no existe aquí.

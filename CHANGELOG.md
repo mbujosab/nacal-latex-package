@@ -22,6 +22,10 @@ los comandos del paquete y mostraba un error en lugar de la fórmula.
   MathJax 3.2.2 y 4.1.3, e idénticas pasadas por `expande.py`); ocho páginas de los vídeos en Chrome, de 98
   errores a ninguno; comparación a ojo con lo que compone LaTeX.
 - Descripción y diferencias con LaTeX en `mathjax/LEEME.org`.
+- Ampliación del mismo día, a petición de los Notebooks: `\elemRPE`,
+  `\elemLPE` y `\eleVRPE` (con `\VectP`, de la que dependen). Son 20
+  macros pedidas y 48 en total; las 44 anteriores no cambian. Prueba: 29
+  fórmulas y 98 llamadas, sin errores.
 
 ## v2.3 (2026-11-20)
 

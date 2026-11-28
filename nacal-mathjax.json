@@ -185,6 +185,15 @@
    ],
    "cuerpo": "\\IfNoValueTF{#1} {\\elemL {\\Mat {#2}}{#3}} {\\elemLp*{\\Mat[#1]{#2}}{#3}}"
   },
+  "VectP": {
+   "firma": [
+    "s",
+    "O",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Parentesis*{\\Vect[#2][#3]{#4}}} {\\Parentesis {\\Vect[#2][#3]{#4}}}"
+  },
   "VectTC": {
    "firma": [
     "o",
@@ -235,6 +244,15 @@
    ],
    "cuerpo": "\\IfNoValueTF{#1} {\\elemR {\\Vect {#2}}{#3}} {\\elemRP*{\\Vect[#1]{#2}}{#3}}"
   },
+  "eleVRPE": {
+   "firma": [
+    "s",
+    "o",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\elemRPE*{\\IfNoValueTF{#2} {\\Vect {#3}} {\\VectP*[#2]{#3}}}{#4}} {\\elemRPE {\\IfNoValueTF{#2} {\\Vect {#3}} {\\VectP*[#2]{#3}}}{#4}}"
+  },
   "elemL": {
    "firma": [
     "m",
@@ -249,6 +267,14 @@
     "m"
    ],
    "cuerpo": "\\IfBooleanTF#1 {\\elemL{\\Parentesis*{#2}}{#3}} {\\elemL{\\Parentesis {#2}}{#3}}"
+  },
+  "elemLPE": {
+   "firma": [
+    "s",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Parentesis*{\\elemL{#2}{#3}}} {\\Parentesis {\\elemL{#2}{#3}}}"
   },
   "elemLR": {
    "firma": [
@@ -289,6 +315,14 @@
     "m"
    ],
    "cuerpo": "\\IfBooleanTF#1 {\\elemR{\\Parentesis*{#2}}{#3}} {\\elemR{\\Parentesis {#2}}{#3}}"
+  },
+  "elemRPE": {
+   "firma": [
+    "s",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Parentesis*{\\elemR{#2}{#3}}} {\\Parentesis {\\elemR{#2}{#3}}}"
   },
   "elemRp": {
    "firma": [

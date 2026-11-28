@@ -652,8 +652,9 @@ web hasta fusionar `master` en `main` y subirla.
 ## Macros para MathJax (28/11/2026)
 
 Encargo de los vídeos (`encargo-macros-para-mathjax-desde-los-videos.md`):
-`nacal-mathjax.js`, en la raíz, define en MathJax 3 y 4 las 17 macros que
-usan las páginas de los vídeos y las 27 de las que dependen. **Es un fichero
+`nacal-mathjax.js`, en la raíz, define en MathJax 3 y 4 las macros que
+usan las páginas de los vídeos (17) y los Notebooks (3 más, añadidas el
+mismo día) y aquellas de las que dependen: 48 en total. **Es un fichero
 generado**: `make mathjax` (`mathjax/genera.mjs`) lee firma y cuerpo de cada
 macro de `nacal.sty` y los mete en `mathjax/plantilla.js`, que lleva un
 intérprete pequeño de xparse (asterisco, opcionales, `\IfBooleanTF`,
