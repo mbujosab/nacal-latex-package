@@ -74,6 +74,23 @@ for (const [k, tex] of todas.entries()) {
     console.log(`FALLA  ${tex}\n       ${e.message}`);
   }
 }
+// Con --eng (opción eng del paquete): debe componerse sin errores y solo
+// puede cambiar lo que el JSON tiene en inglés.
+const json = JSON.parse(readFileSync(join(aqui, '..', 'nacal-mathjax.json'), 'utf8'));
+const enIngles = execFileSync('python3', [join(aqui, 'expande.py'), '--eng'],
+  { input: todas.join('\n') + '\n', encoding: 'utf8' }).split('\n');
+let distintas = 0;
+for (const [k, tex] of todas.entries()) {
+  if (enIngles[k] === expandidas[k]) continue;
+  distintas++;
+  try {
+    if (/NoValue|merror/.test(await compone(enIngles[k]))) throw new Error('sale la marca -NoValue- o un error');
+  } catch (e) {
+    fallos++;
+    console.log(`FALLA (--eng)  ${tex}\n       ${e.message}`);
+  }
+}
+console.log(`--eng: ${distintas} fórmulas distintas del español (macros en inglés: ${Object.keys(json.eng).join(' ')})`);
 console.log(`MathJax ${MathJax.version}: ${ejemplos.length} ejemplos y ${sinteticas.length} ` +
   `llamadas a las ${Object.keys(defs).length} macros, también con expande.py; fallos: ${fallos}`);
 if (process.argv[3]) {

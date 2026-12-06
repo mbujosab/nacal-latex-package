@@ -49,7 +49,8 @@ e.expande(r'\TransP*{\MatT{A}}=\Mat{A}')
 a otro proyecto. La prueba comprueba que lo que sale de él se compone
 exactamente igual que con =nacal-mathjax.js=.
 
-El fichero de datos lleva =version= (la de =nacal.sty=), =macros= y =caja=.
+El fichero de datos lleva =version= (la de =nacal.sty=), =macros=, =eng= y
+=caja=.
 Cada macro tiene:
 
 - =firma=: un elemento por argumento, como en =xparse=: ="s"= (asterisco
@@ -75,14 +76,26 @@ Reglas para aplicarlas, en este orden (son las de =expande.py=):
 4. Quitar =\boldsymbol{}= y los índices vacíos =_{}= y =^{}=.
 5. Repetir con las macros que aparezcan en el resultado.
 
+=eng= tiene, para las pocas macros que cambian con la opción =eng= del
+paquete (hoy solo =\rg=: «rank» en vez de «rg»), el cuerpo en inglés, que
+sustituye al de =macros=. Así un Notebook en inglés escribe =\rango{\Mat{A}}=
+igual que uno en español:
+
+#+begin_src python
+Expansor('nacal-mathjax.json', eng=True).expande(r'\rango{\Mat{A}}')
+#+end_src
+
+o, en la línea de órdenes, =python3 expande.py --eng < formulas.txt=.
+=nacal-mathjax.js= (las webs) usa siempre el español.
+
 Las dos macros de =caja= (=\nacalmin=, =\nacalmay=) tienen un argumento y
 lo devuelven en minúsculas o en mayúsculas, sin tocar los nombres de los
 comandos que haya dentro (=\alpha= se queda como está).
 
 * Qué comandos define
 
-Los de =macros.txt= (hoy 22: los que usan las páginas de los vídeos y los
-Notebooks) y los del paquete de los que dependen; en total 51. En la consola del navegador,
+Los de =macros.txt= (hoy 32: los que usan las páginas de los vídeos y los
+Notebooks) y los del paquete de los que dependen; en total 63. En la consola del navegador,
 =nacalMathJax.macros= da la lista y =nacalMathJax.version= la versión de
 =nacal.sty= de la que salen.
 
@@ -100,7 +113,8 @@ make mathjax        # o: node mathjax/genera.mjs
 #+end_src
 
 =genera.mjs= lee de =nacal.sty= la firma y el cuerpo de cada comando
-(=\NewDocumentCommand=) y los copia en =plantilla.js=, que lleva un
+(=\NewDocumentCommand=, y los operadores de =\DeclareMathOperator=, que
+pasan a =\operatorname=) y los copia en =plantilla.js=, que lleva un
 intérprete pequeño de esas definiciones; de ahí sale =nacal-mathjax.js=.
 Escribe también =nacal-mathjax.json=. No hay una segunda definición
 escrita a mano: si el paquete cambia, se regenera y queda al día.
@@ -111,6 +125,8 @@ MathJax no tiene:
 - =\RidxE=: en el paquete compone antes el argumento en una caja.
 - =\leftidx=: es de otro paquete de LaTeX.
 - El cambio de caja (=\nacal@min=, =\nacal@may=) lo hace =plantilla.js=.
+- =\eng{español}{inglés}= se resuelve al generar: el español en =macros=
+  (y en =nacal-mathjax.js=), el inglés en =eng=.
 
 *Hay que regenerarlo con cada versión nueva del paquete*, antes de
 etiquetarla.
@@ -135,7 +151,8 @@ node RUTA/mathjax/prueba.mjs ~/temporal/nacal-mathjax salida.html
 
 Compone las fórmulas de =ejemplos.txt= y una llamada a cada comando en
 todas sus variantes; falla si MathJax da algún error o si la fórmula
-pasada por =expande.py= no se compone igual. =salida.html= sirve
+pasada por =expande.py= no se compone igual. También compone lo que
+sale de =expande.py --eng=. =salida.html= sirve
 para mirar el resultado en el navegador y compararlo con LaTeX.
 
 * Diferencias con LaTeX

@@ -3,6 +3,24 @@
 Cada versión tiene una etiqueta git con el mismo nombre (`v1.3.1`, `v1.4`…).
 En `~/texmf` solo se instalan versiones etiquetadas.
 
+## Macros para MathJax: rango e inversa (2026-12-07)
+
+No es una versión del paquete: `nacal.sty` no cambia. Encargo de los
+Notebooks (Lección 5).
+
+- Diez macros nuevas en `nacal-mathjax.js` y `.json`: `\rg`, `\rango`,
+  `\InvMat`, `\InvMatp`, `\InvMatpE`, `\InvMatT`, `\TInvMat`, `\Inv`,
+  `\Invp` y `\MN`. Son 32 pedidas y 63 en total; las 51 anteriores no
+  cambian.
+- `genera.mjs` lee también los `\DeclareMathOperator` (pasan a
+  `\operatorname`) y resuelve `\eng{…}{…}`: el español en `macros` y en el
+  `.js`; el inglés en una sección nueva `eng` del `.json` (hoy solo `\rg`,
+  «rank»). `expande.py` la usa con `eng=True` o `--eng`.
+- Pruebas: `mathjax/prueba.mjs` (36 fórmulas y 143 llamadas, sin errores con
+  MathJax 3.2.2 y 4.1.3, idénticas pasadas por `expande.py`; con `--eng`
+  solo cambian las 4 fórmulas con «rg», que se componen sin errores);
+  comparación a ojo con LaTeX de las fórmulas nuevas.
+
 ## v2.4 (2026-11-29)
 
 Cambio visible, solo con la opción `eng`. Sale de un encargo de la sesión

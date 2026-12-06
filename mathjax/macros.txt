@@ -23,3 +23,13 @@ elemLPE
 eleVRPE
 eleVRpE
 elemLpE
+rg
+rango
+InvMat
+InvMatp
+InvMatpE
+InvMatT
+TInvMat
+Inv
+Invp
+MN
