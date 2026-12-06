@@ -14,6 +14,57 @@
    ],
    "cuerpo": "\\mathop{#1}\\limits_{\\scriptscriptstyle #2\\times#3}"
   },
+  "Inv": {
+   "firma": [
+    "m"
+   ],
+   "cuerpo": "\\RidxE{#1}{}{\\minus1}"
+  },
+  "InvMat": {
+   "firma": [
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\RidxE{\\Mat{#2}}{#1}{\\minus1}"
+  },
+  "InvMatT": {
+   "firma": [
+    "s",
+    "o",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\InvP*{ \\MatT[#2]{#3} }} {\\Invp { \\MatT[#2]{#3} }}"
+  },
+  "InvMatp": {
+   "firma": [
+    "s",
+    "o",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Invp*{\\Mat[#2]{#3}}} {\\Invp {\\Mat[#2]{#3}}}"
+  },
+  "InvMatpE": {
+   "firma": [
+    "s",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\RidxEpE*{\\Mat{#3}}{#2}{\\minus1}} {\\RidxEpE*{\\Mat{#3}}{#2}{\\minus1}}"
+  },
+  "InvP": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Inv{{\\Parentesis*{#2}}}} {\\Inv{{\\Parentesis {#2}}}}"
+  },
+  "Invp": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Inv{{\\parentesis*{#2}}}} {\\Inv{{\\parentesis {#2}}}}"
+  },
   "LRidx": {
    "firma": [
     "m",
@@ -45,6 +96,15 @@
     "m"
    ],
    "cuerpo": "{\\leftidx{_{#2}^{}}{{#1}}{_{ }^{#3}}}"
+  },
+  "MN": {
+   "firma": [
+    "O",
+    "m",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\Mat[#1]{#2}\\Mat[#3]{#4}"
   },
   "Mat": {
    "firma": [
@@ -137,6 +197,14 @@
   "T": {
    "firma": [],
    "cuerpo": "\\intercal"
+  },
+  "TInvMat": {
+   "firma": [
+    "s",
+    "o",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Trans{\\left.\\InvMatpE*[#2]{#3}\\!\\right.}} {\\Trans{ \\InvMatpE [#2]{#3}}}"
   },
   "Trans": {
    "firma": [
@@ -390,12 +458,30 @@
    ],
    "cuerpo": "{\\vphantom{#2}}#1#2#3"
   },
+  "minus": {
+   "firma": [],
+   "cuerpo": "\\hbox{-}"
+  },
   "parentesis": {
    "firma": [
     "s",
     "m"
    ],
    "cuerpo": "\\IfBooleanTF#1 { ( #2 ) } { \\big( #2 \\big)}"
+  },
+  "rango": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\rg{\\Parentesis*{#2}}} {\\rg{\\parentesis {#2}}}"
+  },
+  "rg": {
+   "firma": [],
+   "cuerpo": "\\operatorname{rg}"
   }
+ },
+ "eng": {
+  "rg": "\\operatorname{rank}"
  }
 }

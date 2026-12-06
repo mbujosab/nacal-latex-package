@@ -31,3 +31,8 @@
 \eleVRPE{a}{3}+\eleVRPE{b}{3}\quad\eleVRPE*{a}{3}\quad\eleVRPE[i]{a}{3}\quad\eleVRPE*[i]{a}{3}
 \eleVRpE{a}{3}+\eleVRpE{b}{3}\quad\eleVRpE*{a}{3}\quad\eleVRpE[i]{a}{3}\quad\eleVRpE*[i]{a}{3}
 \elemLpE{\Mat{I}}{\boldsymbol{\beta}}\Mat{M}\quad\elemLpE*{\Mat{I}}{i}\quad\elemRpE{\Mat{I}}{j}
+\rango{\Mat{A}}\quad\rango{\MN{A}{B}}\quad\rango*{\Mat{A}}\quad\rg\Mat{A}
+\InvMat{A}\quad\InvMat[k]{A}\quad\InvMatp{AB}=\InvMatpE{B}\InvMatpE{A}
+\InvMatT{A}=\TInvMat{A}\quad\InvMatT*{A}=\TInvMat*{A}
+\Invp{\Mat{A}\Mat{B}}\quad\Invp*{\Mat{A}\Mat{B}}\quad\Inv{\Mat{A}}\quad\MN[2]{A}[k]{B}
+\InvMat{A}\Mat{A}=\Mat{I}\quad\InvMatp[k]{A}\quad\InvMatpE*[k]{A}\quad\TInvMat[k]{A}

@@ -23,10 +23,18 @@
   // por defecto), 'm' (obligatorio). El cuerpo es el de nacal.sty.
   var DEFS = {
     "Dim": [["m","m","m"],"\\mathop{#1}\\limits_{\\scriptscriptstyle #2\\times#3}"],
+    "Inv": [["m"],"\\RidxE{#1}{}{\\minus1}"],
+    "InvMat": [["O","m"],"\\RidxE{\\Mat{#2}}{#1}{\\minus1}"],
+    "InvMatT": [["s","o","m"],"\\IfBooleanTF#1 {\\InvP*{ \\MatT[#2]{#3} }} {\\Invp { \\MatT[#2]{#3} }}"],
+    "InvMatp": [["s","o","m"],"\\IfBooleanTF#1 {\\Invp*{\\Mat[#2]{#3}}} {\\Invp {\\Mat[#2]{#3}}}"],
+    "InvMatpE": [["s","O","m"],"\\IfBooleanTF#1 {\\RidxEpE*{\\Mat{#3}}{#2}{\\minus1}} {\\RidxEpE*{\\Mat{#3}}{#2}{\\minus1}}"],
+    "InvP": [["s","m"],"\\IfBooleanTF#1 {\\Inv{{\\Parentesis*{#2}}}} {\\Inv{{\\Parentesis {#2}}}}"],
+    "Invp": [["s","m"],"\\IfBooleanTF#1 {\\Inv{{\\parentesis*{#2}}}} {\\Inv{{\\parentesis {#2}}}}"],
     "LRidx": [["m","m","m"],"{\\LRidxE{#1}{#2}{#3}{}}"],
     "LRidxE": [["m","m","m","m"],"\\leftidx{_{#2}^{}}{{#1}}{_{#3}^{#4}}"],
     "Lidx": [["m","m"],"\\LidxE {#1}{#2}{}"],
     "LidxE": [["m","m","m"],"{\\leftidx{_{#2}^{}}{{#1}}{_{ }^{#3}}}"],
+    "MN": [["O","m","O","m"],"\\Mat[#1]{#2}\\Mat[#3]{#4}"],
     "Mat": [["O","m"],"\\Ridx{\\boldsymbol{\\mathsf{\\nacalmay{#2}}}}{#1}"],
     "MatP": [["s","o","m"],"\\IfBooleanTF#1 {\\Parentesis*{\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}} {\\Parentesis {\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}}"],
     "MatT": [["O","m"],"\\RidxE{\\Mat{#2}}{#1}{\\T}"],
@@ -40,6 +48,7 @@
     "RidxEpE": [["s","m","m","m"],"\\IfBooleanTF#1 {\\parentesis*{\\RidxE{#2}{#3}{#4}}} {\\parentesis {\\RidxE{#2}{#3}{#4}}}"],
     "Rr": [[],"{\\mathbb{R}}"],
     "T": [[],"\\intercal"],
+    "TInvMat": [["s","o","m"],"\\IfBooleanTF#1 {\\Trans{\\left.\\InvMatpE*[#2]{#3}\\!\\right.}} {\\Trans{ \\InvMatpE [#2]{#3}}}"],
     "Trans": [["s","m"],"\\IfBooleanTF#1 {\\RidxE{#2\\big.}{}{\\T} } {\\RidxE{#2}{}{\\T} }"],
     "TransP": [["s","m"],"\\IfBooleanTF#1 {\\Trans{{\\Parentesis*{#2}}}} {\\Trans{{\\Parentesis {#2}}}}"],
     "Vect": [["O","O","m"],"\\RidxE{\\boldsymbol{\\nacalmin{#3}}}{#1}{\\boldsymbol{#2}}"],
@@ -72,7 +81,10 @@
     "getitemL": [["m"],"{#1} \\getItem"],
     "getitemR": [["m"],"\\getItem {#1}"],
     "leftidx": [["m","m","m"],"{\\vphantom{#2}}#1#2#3"],
-    "parentesis": [["s","m"],"\\IfBooleanTF#1 { ( #2 ) } { \\big( #2 \\big)}"]
+    "minus": [[],"\\hbox{-}"],
+    "parentesis": [["s","m"],"\\IfBooleanTF#1 { ( #2 ) } { \\big( #2 \\big)}"],
+    "rango": [["s","m"],"\\IfBooleanTF#1 {\\rg{\\Parentesis*{#2}}} {\\rg{\\parentesis {#2}}}"],
+    "rg": [[],"\\operatorname{rg}"]
   };
 
   // Cambio de caja (\nacal@min y \nacal@may del paquete): nombre: función.

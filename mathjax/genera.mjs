@@ -92,6 +92,24 @@ while ((m = re.exec(sinComentarios))) {
   if (!c) throw new Error('no entiendo la definición de \\' + m[1]);
   paquete[m[1]] = [f[0], c[0]];
 }
+// Los operadores (\DeclareMathOperator{\rg}{rg}): sin argumentos.
+const reOp = /\\DeclareMathOperator\s*(\*?)\s*\{\s*\\([a-zA-Z]+)\s*\}/g;
+while ((m = reOp.exec(sinComentarios))) {
+  const c = grupo(sinComentarios, reOp.lastIndex);
+  if (!c) throw new Error('no entiendo la definición de \\' + m[2]);
+  if (!paquete[m[2]]) paquete[m[2]] = ['', `\\operatorname${m[1]}{${c[0].trim()}}`];
+}
+
+// \eng{español}{inglés}: cada idioma se queda con lo suyo (opción eng).
+function idioma(cuerpo, k) {
+  let s = cuerpo, p;
+  while ((p = s.search(/\\eng(?![a-zA-Z])/)) >= 0) {
+    const es = grupo(s, p + 4), en = es && grupo(s, es[1]);
+    if (!en) throw new Error('\\eng sin sus dos argumentos en: ' + cuerpo);
+    s = s.slice(0, p) + (k === 'eng' ? en[0] : es[0]) + s.slice(en[1]);
+  }
+  return s;
+}
 
 // --- Las pedidas y aquello de lo que dependen ----------------------------
 const pedidas = readFileSync(join(aqui, 'macros.txt'), 'utf8')
@@ -119,6 +137,10 @@ for (const n of pedidas) incluye(n, 'macros.txt');
 
 // --- Salida ---------------------------------------------------------------
 const nombres = Object.keys(defs).sort();
+// En inglés solo cambian las macros que llevan \eng.
+const ingles = Object.fromEntries(nombres.filter(n => /\\eng(?![a-zA-Z])/.test(defs[n][1]))
+  .map(n => [n, idioma(defs[n][1], 'eng')]));
+for (const n of nombres) defs[n][1] = idioma(defs[n][1], 'esp');
 const datos = '{\n' + nombres.map(n =>
   '    ' + JSON.stringify(n) + ': ' + JSON.stringify(defs[n])).join(',\n') + '\n  }';
 const salida = readFileSync(join(aqui, 'plantilla.js'), 'utf8')
@@ -135,10 +157,13 @@ const json = {
     'https://github.com/mbujosab/nacal-latex-package/blob/main/mathjax/LEEME.org',
   caja: { nacalmin: 'minusculas', nacalmay: 'mayusculas' },
   macros: Object.fromEntries(nombres.map(n => [n, { firma: defs[n][0], cuerpo: defs[n][1] }])),
+  // Con la opción eng del paquete: cuerpos que sustituyen a los de «macros».
+  eng: ingles,
 };
 writeFileSync(join(raiz, 'nacal-mathjax.json'), JSON.stringify(json, null, 1) + '\n');
 
 const auxiliares = nombres.filter(n => !pedidas.includes(n));
 console.log(`nacal-mathjax.js: ${nombres.length} macros de nacal ${version}`);
 console.log(`  pedidas (${pedidas.length}): ${pedidas.join(' ')}`);
+console.log(`  distintas en inglés (${Object.keys(ingles).length}): ${Object.keys(ingles).join(' ')}`);
 console.log(`  de las que dependen (${auxiliares.length}): ${auxiliares.join(' ')}`);

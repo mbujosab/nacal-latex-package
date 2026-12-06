@@ -9,8 +9,9 @@ como descripción exacta de las reglas.
     from expande import Expansor
     e = Expansor('nacal-mathjax.json')
     e.expande(r'\\eleMT{A}{i}{j}=\\eleM{A}{j}{i}')
+    Expansor('nacal-mathjax.json', eng=True)   # como la opción eng: «rank»
 
-    python3 expande.py [nacal-mathjax.json] < formulas.txt   (una por línea)
+    python3 expande.py [--eng] [nacal-mathjax.json] < formulas.txt   (una por línea)
 
 Solo usa la biblioteca estándar. Licencia: LPPL 1.3, la del paquete.
 """
@@ -68,7 +69,7 @@ def _opcional(s, p):
 
 
 class Expansor:
-    def __init__(self, fichero=None):
+    def __init__(self, fichero=None, eng=False):
         if fichero is None:
             fichero = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                    '..', 'nacal-mathjax.json')
@@ -76,6 +77,9 @@ class Expansor:
             datos = json.load(f)
         self.version = datos['version']
         self.macros = datos['macros']
+        if eng:  # opción eng del paquete: cuerpos en inglés donde los hay
+            self.macros = {n: dict(d, cuerpo=datos.get('eng', {}).get(n, d['cuerpo']))
+                           for n, d in self.macros.items()}
         self.caja = {n: (str.lower if v == 'minusculas' else str.upper)
                      for n, v in datos['caja'].items()}
         nombres = sorted(list(self.macros) + list(self.caja), key=len, reverse=True)
@@ -163,6 +167,9 @@ class Expansor:
 
 
 if __name__ == '__main__':
-    e = Expansor(sys.argv[1] if len(sys.argv) > 1 else None)
+    argumentos = sys.argv[1:]
+    eng = '--eng' in argumentos
+    argumentos = [a for a in argumentos if a != '--eng']
+    e = Expansor(argumentos[0] if argumentos else None, eng=eng)
     for linea in sys.stdin:
         print(e.expande(linea.rstrip('\n')))
