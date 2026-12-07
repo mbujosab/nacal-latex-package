@@ -2,7 +2,7 @@
  * nacal-mathjax.js: macros del paquete de LaTeX «nacal» para MathJax 3 y 4.
  * https://mbujosab.github.io/nacal-latex-package/
  *
- * FICHERO GENERADO a partir de nacal.sty (2026/11/29 v2.4) con mathjax/genera.mjs.
+ * FICHERO GENERADO a partir de nacal.sty (2026/12/07 v2.5) con mathjax/genera.mjs.
  * No editarlo a mano: los cambios se pierden al regenerarlo.
  *
  * Uso: cargarlo en la cabecera de la página, ANTES del <script> que carga
@@ -16,7 +16,7 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '2026/11/29 v2.4';
+  var VERSION = '2026/12/07 v2.5';
 
   // nombre: [firma, cuerpo]. La firma es la de xparse, un elemento por
   // argumento: 's' (asterisco), 'o' (opcional), 'O...' (opcional con valor
@@ -123,11 +123,41 @@
     return sal + s.slice(i);
   }
 
-  // Cambia la caja de las letras, sin tocar los nombres de los comandos.
+  // Fin del grupo {...} o [...] que empieza en p (posición tras el cierre).
+  function cierre(s, p) {
+    var nivel = 0, i = p, abre = s.charAt(p);
+    for (; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (c === '\\') i++;
+      else if (c === '{') nivel++;
+      else if (c === '}') { if (--nivel === 0 && abre === '{') return i + 1; }
+      else if (c === ']' && nivel === 0 && abre === '[') return i + 1;
+    }
+    return s.length;
+  }
+
+  // Cambia la caja de las letras, sin tocar los nombres de los comandos ni
+  // los argumentos de otras macros de nacal (cada una decide la caja de
+  // los suyos, como en el paquete desde la v2.5).
   function caja(f, s) {
-    return s.replace(/\\[a-zA-Z]+|\\[^]|[^\\]+/g, function (t) {
-      return t.charAt(0) === '\\' ? t : f(t);
-    });
+    var sal = '', i = 0, salta = false, m;
+    while (i < s.length) {
+      var c = s.charAt(i);
+      if (c === '\\') {
+        m = /^\\([a-zA-Z]+|[^])/.exec(s.slice(i));
+        sal += m[0]; i += m[0].length;
+        salta = DEFS.hasOwnProperty(m[1]) || CAJA.hasOwnProperty(m[1]);
+      } else if (salta && (c === '{' || c === '[')) {
+        var fin = cierre(s, i);
+        sal += s.slice(i, fin); i = fin;
+      } else if (salta && (c === '*' || /\s/.test(c))) {
+        sal += c; i++;
+      } else {
+        salta = false;
+        sal += f(c); i++;
+      }
+    }
+    return sal;
   }
 
   // Devuelve el texto al analizador de MathJax para que siga con él.

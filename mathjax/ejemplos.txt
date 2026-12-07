@@ -36,3 +36,4 @@
 \InvMatT{A}=\TInvMat{A}\quad\InvMatT*{A}=\TInvMat*{A}
 \Invp{\Mat{A}\Mat{B}}\quad\Invp*{\Mat{A}\Mat{B}}\quad\Inv{\Mat{A}}\quad\MN[2]{A}[k]{B}
 \InvMat{A}\Mat{A}=\Mat{I}\quad\InvMatp[k]{A}\quad\InvMatpE*[k]{A}\quad\TInvMat[k]{A}
+\Mat{\VectC{A}{j}}\quad\Mat{\eleVR{x}{i}}\quad\Vect{\Mat{A}}\quad\Mat{I\Vect{b}}\quad\Mat{\VectC[k]{a}{j}}\quad\Mat{\VectC{A}{j}[0,1)}

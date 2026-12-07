@@ -90,7 +90,13 @@ o, en la línea de órdenes, =python3 expande.py --eng < formulas.txt=.
 
 Las dos macros de =caja= (=\nacalmin=, =\nacalmay=) tienen un argumento y
 lo devuelven en minúsculas o en mayúsculas, sin tocar los nombres de los
-comandos que haya dentro (=\alpha= se queda como está).
+comandos que haya dentro (=\alpha= se queda como está) ni los
+argumentos de otras macros de =nacal= (las de =macros= y =caja=): tras
+el nombre de una de ellas se copian tal cual el asterisco, los
+opcionales =[...]= y los grupos ={...}= que la siguen, porque cada macro
+decide la caja de los suyos (así =\Mat{\VectC{A}{j}}= conserva la =j=).
+Es la regla del paquete desde la v2.5; en los comandos de MathJax, como
+=\widehat= o =\mathbf=, sí se cambia la caja.
 
 * Qué comandos define
 

@@ -52,7 +52,7 @@ mbujosab@ucm.es
 - =<<fecha y versión>>=
 #+NAME: fecha y versión
 #+BEGIN_SRC tex :results silent
-2026/11/29 v2.4
+2026/12/07 v2.5
 #+END_SRC
 
 - =<<breve descripción>>=
@@ -169,6 +169,7 @@ El fichero principal es el fichero ~.dtx~:
 % \changes{v2.2}{2026/11/19}{Compilación más rápida: el cambio de caja se calcula una vez por argumento y \cs{RidxE} no repite el objeto cinco veces. Con avisacaja, \cs{eleVV} y \cs{eleMM} ya no avisan}
 % \changes{v2.3}{2026/11/20}{Más rápido: el cambio de caja guardado admite también argumentos con comandos protegidos o robustos}
 % \changes{v2.4}{2026/11/29}{Con la opción eng, \cs{rg} (y \cs{rango}) imprime «rank» y el espejo (\cs{EOEsu}, \cs{EOEg}\dots) «mir»}
+% \changes{v2.5}{2026/12/07}{El cambio de caja de \cs{Vect}, \cs{Mat}\dots{} ya no entra en los argumentos de otros comandos del paquete (ni en los de cualquier comando de \cs{NewDocumentCommand}); avisacaja sigue la misma regla}
 %
 % \GetFileInfo{<<package>>.sty}
 %
@@ -365,7 +366,9 @@ Opciones:
   \end{quote}
   de modo que se pueden localizar (buscando \texttt{nacal Warning} en
   el \texttt{.log}) y corregir en el fuente. Solo se miran las letras
-  sin acento del argumento. \cs{eleVV} y \cs{eleMM} también imprimen en
+  sin acento del argumento, y no las que van dentro de otro comando del
+  paquete, que decide él su caja (véase la descripción de \cs{Vect}).
+  \cs{eleVV} y \cs{eleMM} también imprimen en
   minúsculas, pero no avisan: su uso normal es darles el nombre de la
   matriz en mayúsculas (\verb|\eleMM{A}{i}{j}| imprime $\eleMM{A}{i}{j}$).
 \end{itemize}
@@ -4345,6 +4348,16 @@ tiene 3 argumentos,\;|Vect<X*>|\oarg{subíndice}\oarg{superíndice}\marg{nombre}
 $\R[n]$. El nombre se imprime siempre en minúsculas, aunque se escriba
 en mayúsculas (|\Vect{A}| imprime $\Vect{A}$); la opción
 \texttt{avisacaja} del paquete avisa de esos casos.
+El cambio de caja no entra en los argumentos de otros comandos del
+paquete (ni en los de cualquier comando definido con
+\cs{NewDocumentCommand}): cada uno decide la caja de los suyos, de modo
+que |\Mat{\VectC{A}{j}}| conserva el índice $j$ en minúscula. Sí entra
+en los argumentos de comandos de \LaTeX{} como \cs{widehat} o
+\cs{mathbf}: |\Vect{\widehat{Y}}| imprime $\Vect{\widehat{Y}}$. Hasta la
+versión 2.4 entraba también en los primeros (|\Vect{\Estmc{Y}}|
+imprimía una $y$). Si el argumento lleva, además, algún comando que no
+sea del paquete ni robusto, el cambio de caja se hace con
+\cs{MakeLowercase} o \cs{MakeUppercase}, como en esa versión.
 \begin{center}
   |\Vect{a} \Vect[h]{a}  \Vect[h][2]{a}|
   \hspace{1.2cm}
@@ -4397,7 +4410,8 @@ tiene 3 argumentos,\;|irvec|\oarg{subíndiceInic}\oarg{subíndiceFin}\marg{nombr
 tiene 2 argumentos,\;|Mat<X*>|\oarg{subíndice}\marg{nombre},\; y denota una matriz.
 El nombre se imprime siempre en mayúsculas, aunque se escriba en
 minúsculas (|\Mat{a}| imprime $\Mat{a}$); la opción \texttt{avisacaja}
-del paquete avisa de esos casos.
+del paquete avisa de esos casos. El cambio de caja no entra en los
+argumentos de otros comandos del paquete (véase \cs{Vect}).
 \begin{center}
   |\Mat{A} \Mat[h]{A} \Mat[h]{A}^2|
   \hspace{1.2cm}
@@ -6259,6 +6273,13 @@ argumento y denota el ajuste MCO del \marg{vector} de \R[n]
 % \cs{widehat} o uno del usuario, podría cambiar de definición entre dos
 % usos, así que con él no se guarda el resultado. Desde la versión 2.3;
 % la 2.2 solo admitía letras, cifras y símbolos \cs{mathchardef}.
+%
+% En ese caso sencillo, además, el cambio de caja respeta los argumentos
+% de los comandos protegidos (los de \cs{NewDocumentCommand}): cada uno
+% decide la caja de los suyos. \cs{nacal@caja@protegida:Nn} los aparta
+% antes de aplicar \cs{uppercase} o \cs{lowercase} y los repone
+% después. Desde la versión 2.5; hasta la 2.4, |\Mat{\VectC{A}{j}}|
+% imprimía una $J$ y |\Vect{\Estmc{Y}}| una $y$.
 %    \begin{macrocode}
 \def\nacal@caja#1#2#3#4{%
   \ifcsname nacal@#3@\detokenize{#4}\endcsname\else
@@ -6269,19 +6290,28 @@ argumento y denota el ajuste MCO del \marg{vector} de \R[n]
 \protected\def\nacal@caja@nueva#1#2#3#4{
   \group_begin:
   \bool_set_true:N \l_tmpa_bool
-  \regex_match:nnTF
-    { \A (?: \cL[A-Za-z] | \cO[\x{21}-\x{7E}] | \cS. | \cB. | \cE.
-           | \cU. | \cD. | \cC. )* \Z } {#4}
-    { \regex_extract_all:nnN { \cC. } {#4} \l_tmpa_seq
-      \seq_map_inline:Nn \l_tmpa_seq
-        { \nacal@caja@fija:NF ##1 { \bool_set_false:N \l_tmpa_bool } } }
-    { \bool_set_false:N \l_tmpa_bool }
+  \nacal@caja@sencilla:n {#4}
   \edef\nacal@tmpa{\exp_not:c { nacal@#3@\detokenize{#4} } }
   \bool_if:NTF \l_tmpa_bool
-    { #1 { \exp_after:wN \xdef \nacal@tmpa { \exp_not:n {#4} } } }
+    {
+      \nacal@caja@protegida:Nn #1 {#4}
+      \exp_after:wN \xdef \nacal@tmpa { \exp_not:V \g__nacal_caja_tl }
+    }
     { \exp_after:wN \xdef \nacal@tmpa { \exp_not:n { #2 {#4} } } }
   \group_end:
 }
+% ¿Es un argumento sencillo? Deja la respuesta en \l_tmpa_bool.
+\cs_new_protected:Npn \nacal@caja@sencilla:n #1
+  {
+    \bool_set_true:N \l_tmpa_bool
+    \regex_match:nnTF
+      { \A (?: \cL[A-Za-z] | \cO[\x{21}-\x{7E}] | \cS. | \cB. | \cE.
+             | \cU. | \cD. | \cC. )* \Z } {#1}
+      { \regex_extract_all:nnN { \cC. } {#1} \l_tmpa_seq
+        \seq_map_inline:Nn \l_tmpa_seq
+          { \nacal@caja@fija:NF ##1 { \bool_set_false:N \l_tmpa_bool } } }
+      { \bool_set_false:N \l_tmpa_bool }
+  }
 \cs_new_protected:Npn \nacal@caja@fija:NF #1#2
   {
     \bool_lazy_any:nTF
@@ -6299,14 +6329,149 @@ argumento y denota el ajuste MCO del \marg{vector} de \R[n]
     \tl_if_in:NnT \l_text_expand_exclude_tl {#1} { \bool_set_false:N \l_tmpb_bool }
     \bool_if:NF \l_tmpb_bool {#2}
   }
-\ExplSyntaxOff
 %    \end{macrocode}
 % \end{macro}
 % \end{macro}
 %
+% \begin{macro}{\nacal@caja@protegida:Nn}
+% Aplica \cs{uppercase} o \cs{lowercase} (argumento 1) al texto
+% (argumento 2) sin tocar los argumentos de los comandos protegidos que
+% contenga, y deja el resultado en |\g__nacal_caja_tl|. Recorre el
+% texto elemento a elemento: tras un comando protegido, el asterisco, los
+% grupos entre llaves y los opcionales entre corchetes que lo siguen se
+% sustituyen por comandos vacíos \cs{nacal@ph@}\meta{n}; los grupos que
+% no son argumentos de esos comandos se recorren por dentro. Después del
+% cambio de caja se reponen los apartados. Solo se usa con argumentos
+% sencillos (véase \cs{nacal@caja@nueva}).
+%    \begin{macrocode}
+\tl_new:N \g__nacal_caja_tl
+\tl_new:N \l__nacal_caja_tl
+\tl_new:N \l__nacal_cab_tl
+\tl_new:N \l__nacal_resto_tl
+\tl_new:N \l__nacal_cor_tl
+\int_new:N \g__nacal_ph_int
+\bool_new:N \l__nacal_salta_bool
+\bool_new:N \l__nacal_cor_bool
+\cs_generate_variant:Nn \tl_greplace_once:Nnn { Nee }
+\cs_new_protected:Npn \nacal@caja@protegida:Nn #1#2
+  {
+    \group_begin:
+      \int_gzero:N \g__nacal_ph_int
+      \tl_clear:N \l__nacal_caja_tl
+      \bool_set_false:N \l__nacal_salta_bool
+      \bool_set_false:N \l__nacal_cor_bool
+      \__nacal_recorre:n {#2}
+      % Un corchete sin cerrar: lo recogido se devuelve tal cual.
+      \bool_if:NT \l__nacal_cor_bool
+        { \tl_put_right:NV \l__nacal_caja_tl \l__nacal_cor_tl }
+      \use:e
+        { \exp_not:N #1
+          { \exp_not:N \tl_gset:Nn \exp_not:N \g__nacal_caja_tl
+            { \exp_not:V \l__nacal_caja_tl } } }
+      \int_step_inline:nn { \g__nacal_ph_int }
+        {
+          \tl_greplace_once:Nee \g__nacal_caja_tl
+            { \exp_not:c { nacal@ph@ ##1 } }
+            { \exp_not:v { g__nacal_ph_ ##1 _tl } }
+        }
+    \group_end:
+  }
+\cs_new_protected:Npn \__nacal_aparta:n #1
+  {
+    \int_gincr:N \g__nacal_ph_int
+    \tl_gclear_new:c { g__nacal_ph_ \int_use:N \g__nacal_ph_int _tl }
+    \tl_gset:cn { g__nacal_ph_ \int_use:N \g__nacal_ph_int _tl } {#1}
+    \cs_gset_protected:cpn { nacal@ph@ \int_use:N \g__nacal_ph_int } { }
+    \tl_put_right:Nx \l__nacal_caja_tl
+      { \exp_not:c { nacal@ph@ \int_use:N \g__nacal_ph_int } }
+  }
+\cs_new_protected:Npn \__nacal_recorre:n #1
+  {
+    \tl_if_empty:nF {#1}
+      {
+        \tl_if_head_is_space:nTF {#1}
+          {
+            \bool_if:NTF \l__nacal_cor_bool
+              { \tl_put_right:Nn \l__nacal_cor_tl { ~ } }
+              { \tl_put_right:Nn \l__nacal_caja_tl { ~ } }
+            % la expansión f quita el espacio inicial
+            \exp_args:Nf \__nacal_recorre:n {#1}
+          }
+          {
+            \tl_set:Nx \l__nacal_cab_tl { \tl_head:n {#1} }
+            \tl_set:Nx \l__nacal_resto_tl { \tl_tail:n {#1} }
+            \tl_if_head_is_group:nTF {#1}
+              { \__nacal_grupo: }
+              { \exp_last_unbraced:NV \__nacal_ficha:N \l__nacal_cab_tl }
+            \exp_args:NV \__nacal_recorre:n \l__nacal_resto_tl
+          }
+      }
+  }
+\cs_new_protected:Npn \__nacal_grupo:
+  {
+    \bool_if:NTF \l__nacal_cor_bool
+      { \tl_put_right:Nx \l__nacal_cor_tl { { \exp_not:V \l__nacal_cab_tl } } }
+      {
+        \bool_if:NTF \l__nacal_salta_bool
+          { \exp_args:Nx \__nacal_aparta:n { { \exp_not:V \l__nacal_cab_tl } } }
+          {
+            \group_begin:
+              \tl_clear:N \l__nacal_caja_tl
+              \exp_args:NV \__nacal_recorre:n \l__nacal_cab_tl
+              \tl_set:Nx \l__nacal_cab_tl { { \exp_not:V \l__nacal_caja_tl } }
+            \exp_args:NNNV \group_end:
+            \tl_put_right:Nn \l__nacal_caja_tl \l__nacal_cab_tl
+          }
+      }
+  }
+\cs_new_protected:Npn \__nacal_ficha:N #1
+  {
+    \bool_if:NTF \l__nacal_cor_bool
+      {
+        \tl_put_right:Nn \l__nacal_cor_tl {#1}
+        \token_if_eq_charcode:NNT #1 ]
+          {
+            \bool_set_false:N \l__nacal_cor_bool
+            \exp_args:NV \__nacal_aparta:n \l__nacal_cor_tl
+          }
+      }
+      {
+        \token_if_cs:NTF #1
+          {
+            \tl_put_right:Nn \l__nacal_caja_tl {#1}
+            \bool_lazy_or:nnTF
+              { \token_if_protected_macro_p:N #1 }
+              { \token_if_protected_long_macro_p:N #1 }
+              { \bool_set_true:N \l__nacal_salta_bool }
+              { \bool_set_false:N \l__nacal_salta_bool }
+          }
+          {
+            \bool_lazy_and:nnTF
+              { \l__nacal_salta_bool }
+              { \token_if_eq_charcode_p:NN #1 [ }
+              {
+                \bool_set_true:N \l__nacal_cor_bool
+                \tl_set:Nn \l__nacal_cor_tl {#1}
+              }
+              {
+                \bool_lazy_and:nnF
+                  { \l__nacal_salta_bool }
+                  { \token_if_eq_charcode_p:NN #1 * }
+                  { \bool_set_false:N \l__nacal_salta_bool }
+                \tl_put_right:Nn \l__nacal_caja_tl {#1}
+              }
+          }
+      }
+  }
+\ExplSyntaxOff
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\nacal@avisacaja}
 % Escribe un aviso en el \texttt{.log} si el texto (argumento 5) cambia
-% al aplicarle \cs{lowercase} o \cs{uppercase} (argumento 1). Solo mira
+% al aplicarle \cs{lowercase} o \cs{uppercase} (argumento 1), con la
+% misma regla que el cambio de caja: sin entrar en los argumentos de los
+% comandos protegidos. Solo mira
 % las letras del texto, no los nombres de los comandos que contenga, y
 % solo las letras sin acento (por eso anula los códigos de caja de los
 % caracteres 128 a 255). No compone nada. Cada aviso se da una sola vez
@@ -6321,7 +6486,7 @@ argumento y denota el ajuste MCO del \marg{vector} de \R[n]
       \advance\count@\@ne
     \ifnum\count@<256 \repeat
     \edef\nacal@tmpa{\unexpanded{#5}}%
-    #1{\edef\nacal@tmpb{\unexpanded{#5}}}%
+    \nacal@avisacaja@cambio#1{#5}%
     \ifx\nacal@tmpa\nacal@tmpb\else
       \edef\nacal@tmpa{nacal@caja@\ifdefined\CurrentFile\CurrentFile\fi
         @\the\inputlineno @\string#2@\detokenize{#5}}%
@@ -6332,6 +6497,21 @@ argumento y denota el ajuste MCO del \marg{vector} de \R[n]
       \fi
     \fi
   \endgroup}
+% Lo que se imprime, según la misma regla que \nacal@caja@nueva: en un
+% argumento sencillo, sin entrar en los argumentos de los comandos
+% protegidos. Deja el resultado en \nacal@tmpb.
+\ExplSyntaxOn
+\cs_new_protected:Npn \nacal@avisacaja@cambio #1#2
+  {
+    \nacal@caja@sencilla:n {#2}
+    \bool_if:NTF \l_tmpa_bool
+      {
+        \nacal@caja@protegida:Nn #1 {#2}
+        \tl_set_eq:NN \nacal@tmpb \g__nacal_caja_tl
+      }
+      { #1 { \tl_set:Nn \nacal@tmpb {#2} } }
+  }
+\ExplSyntaxOff
 %    \end{macrocode}
 % \end{macro}
 %
