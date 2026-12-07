@@ -85,6 +85,34 @@ class Expansor:
         nombres = sorted(list(self.macros) + list(self.caja), key=len, reverse=True)
         self._re = re.compile(r'\\(%s)(?![a-zA-Z])' % '|'.join(nombres))
 
+    def _cambia_caja(self, f, s):
+        """Cambia la caja de las letras, sin tocar los nombres de los comandos
+        ni los argumentos de otras macros de nacal (cada una decide la caja
+        de los suyos, como en el paquete desde la v2.5)."""
+        sal, i, salta = [], 0, False
+        while i < len(s):
+            c = s[i]
+            if c == '\\':
+                m = re.compile(r'\\([a-zA-Z]+|.)', re.S).match(s, i)
+                sal.append(m.group(0))
+                i = m.end()
+                salta = m.group(1) in self.macros or m.group(1) in self.caja
+            elif salta and c in '{[':
+                try:
+                    _, fin = _hasta_cierre(s, i, c, '}' if c == '{' else ']')
+                except ValueError:  # sin cerrar: el resto, tal cual
+                    fin = len(s)
+                sal.append(s[i:fin])
+                i = fin
+            elif salta and (c == '*' or c.isspace()):
+                sal.append(c)
+                i += 1
+            else:
+                salta = False
+                sal.append(f(c))
+                i += 1
+        return ''.join(sal)
+
     def _condiciones(self, s, args):
         """Resuelve \\IfBooleanTF e \\IfNoValueTF."""
         patron = re.compile(r'\\If(Boolean|NoValue)TF\s*(?:\{\s*#(\d)\s*\}|#(\d))')
@@ -104,11 +132,7 @@ class Expansor:
         """Expande la macro cuyo nombre acaba en p: (texto, posición final)."""
         if nombre in self.caja:
             arg, p = _obligatorio(s, p)
-            f = self.caja[nombre]
-            # cambia la caja de las letras, no la de los nombres de comandos
-            return re.sub(r'\\[a-zA-Z]+|\\.|[^\\]+',
-                          lambda m: m.group(0) if m.group(0)[0] == '\\' else f(m.group(0)),
-                          arg, flags=re.S), p
+            return self._cambia_caja(self.caja[nombre], arg), p
         firma, cuerpo = self.macros[nombre]['firma'], self.macros[nombre]['cuerpo']
         args = [None]
         for f in firma:

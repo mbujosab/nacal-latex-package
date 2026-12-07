@@ -689,3 +689,27 @@ idénticos (detalle en `CHANGELOG.md`). Etiqueta `v2.4`, instalada en
 `~/temporal/nacal-instalada-v2.3/`), `master` fusionada en `main` y subida.
 `ref2` ya no reproduce esos 8 documentos: la candidata `v24` del banco sirve
 de referencia para ellos. `nacal-moodle` no se tocó (sigue en español).
+
+## v2.5 (7/12/2026). Caja de los argumentos anidados
+
+Sale del aviso del libro sobre `avisacaja` (`\cols{\VectC{B}{\Vect{p}}}`).
+Marcos decidió corregir la causa: `\Vect`, `\Mat`... ya no cambian la caja
+dentro de los argumentos de comandos protegidos (los de `\NewDocumentCommand`,
+también los de `ectrnot`/`alprobnot`); sí en los robustos de LaTeX
+(`\widehat`, `\mathbf`). Código: `\nacal@caja@protegida:Nn` (solo en el camino
+«sencillo»; con comandos corrientes sigue `\MakeUppercase` como en la v2.4).
+`avisacaja` sigue la misma regla. Detalle y pruebas en `CHANGELOG.md`.
+- Afectaba solo a los apuntes de Econometría (`\Vect{\Estmc{Y}}` daba ŷ):
+  corregidos en `Econometria-SRC` (commit `5a47a87`, `{Y}`→`{y}`), y salen
+  idénticos. Marcos ya no imparte ese curso pero quiere conservarlo.
+- Para localizar usos afectados por un cambio de este tipo: variante del
+  `.sty` que anota en el `.log` (`\wlog`) cada llamada cuyo resultado cambia,
+  con `\CurrentFile` e `\inputlineno` (ver la conversación del 7/12; el
+  prototipo y la variante estaban en el scratchpad, no se conservan).
+- La instantánea del banco (`fuentes/ectr/temas`) lleva ya los apuntes
+  corregidos, igual que el repositorio. La candidata `v25` del banco sirve
+  de referencia (idéntica a `v24`).
+- MathJax: `plantilla.js` y `expande.py` aplican la misma regla.
+- Lección: un recorrido de token a token en expl3 con `\tl_head:n`/`\tl_tail:n`
+  necesita tratar a mano los espacios (con expansión `f`); un primer intento
+  entraba en bucle con `\Vect{ a}` y solo se vio en Econometría.

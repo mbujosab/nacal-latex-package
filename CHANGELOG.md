@@ -3,6 +3,41 @@
 Cada versión tiene una etiqueta git con el mismo nombre (`v1.3.1`, `v1.4`…).
 En `~/texmf` solo se instalan versiones etiquetadas.
 
+## v2.5 (2026-12-07)
+
+Cambio de comportamiento, aprobado por Marcos. Sale del aviso del libro
+sobre `avisacaja` con macros anidadas (`\cols{\VectC{B}{\Vect{p}}}`).
+
+- El cambio de caja de `\Vect`, `\Mat` y los demás ya no entra en los
+  argumentos de otros comandos protegidos (los del paquete y cualquiera
+  de `\NewDocumentCommand`, como `\Estmc` o `\VA` de `ectrnot`): cada uno
+  decide la caja de los suyos. `\Mat{\VectC{A}{j}}` conserva la `j` (hasta
+  la v2.4 salía una J) y `\Vect{\Estmc{Y}}` imprime Ŷ (antes ŷ). En los
+  comandos de LaTeX (`\widehat`, `\mathbf`, `\boldsymbol`...) se cambia
+  la caja como antes. Si el argumento lleva un comando que no es
+  protegido ni robusto, se usa `\MakeUppercase`/`\MakeLowercase` como en
+  la v2.4.
+- `avisacaja` sigue la misma regla: ya no da los avisos falsos de las
+  macros anidadas (los 24 del capítulo 18 del libro).
+- Documentos afectados: solo los apuntes de Econometría
+  (`Econometria-SRC`), que escribían `\Vect{\Estmc{Y}}`, `\Vect{\Media{X}}`
+  y similares contando con el paso a minúscula. Corregidos en sus
+  fuentes (112 líneas de 7 lecciones, `{Y}` → `{y}`), con commit en ese
+  repositorio. Los usos se localizaron con una variante del paquete que
+  anota en el `.log` cada `\Vect` o `\Mat` cuyo resultado cambia.
+- MathJax: `plantilla.js` y `expande.py` aplican la misma regla (no
+  cambian la caja de los argumentos de otras macros de nacal).
+- Pruebas (con los apuntes de Econometría ya corregidos en la
+  instantánea del banco): banco contra la candidata `v24`, 238
+  idénticos; seis exámenes AMC y las 2 155 fórmulas de los vídeos,
+  idénticos a `ref2`; `qbank-econometria`, idéntico a su referencia
+  (sus preguntas ya escribían `\Vect{\Estmc{y}}`). Sin corregir los
+  apuntes, el banco solo cambiaba en sus cuatro documentos (Ŷ por ŷ).
+  `mathjax/prueba.mjs`, sin fallos con MathJax 3 y 4.
+- Antes de la v2.5 se exploró arreglar solo los avisos de `avisacaja`
+  sin tocar el comportamiento; se descartó porque dejaba sin arreglar
+  el fallo de fondo (`\Mat{\VectC{A}{j}}` con J).
+
 ## Macros para MathJax: rango e inversa (2026-12-07)
 
 No es una versión del paquete: `nacal.sty` no cambia. Encargo de los
