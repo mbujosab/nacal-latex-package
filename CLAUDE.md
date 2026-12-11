@@ -720,3 +720,7 @@ Encargo de la traducción (`\imagen` con «im» en inglés). Marcos decidió
 «im» en los dos idiomas. Banco contra `v25`: solo cambian `libro` y
 `libro-P` (apéndice del capítulo 6); vídeos y AMC idénticos. La candidata
 `v26` del banco sirve de referencia.
+Aprobada e instalada el 11/12/2026: etiqueta `v2.6` en `~/texmf/tex/latex/nacal/`
+(la v2.5 instalada está en `~/temporal/nacal-instalada-v2.5/`), `master`
+fusionada en `main` y subida. Respuesta a la traducción y aviso al libro
+(la edición española también cambia) en `para-el-libro/`.
