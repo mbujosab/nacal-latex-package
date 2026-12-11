@@ -2,7 +2,7 @@
  * nacal-mathjax.js: macros del paquete de LaTeX «nacal» para MathJax 3 y 4.
  * https://mbujosab.github.io/nacal-latex-package/
  *
- * FICHERO GENERADO a partir de nacal.sty (2026/12/07 v2.5) con mathjax/genera.mjs.
+ * FICHERO GENERADO a partir de nacal.sty (2026/12/11 v2.6) con mathjax/genera.mjs.
  * No editarlo a mano: los cambios se pierden al regenerarlo.
  *
  * Uso: cargarlo en la cabecera de la página, ANTES del <script> que carga
@@ -16,7 +16,7 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '2026/12/07 v2.5';
+  var VERSION = '2026/12/11 v2.6';
 
   // nombre: [firma, cuerpo]. La firma es la de xparse, un elemento por
   // argumento: 's' (asterisco), 'o' (opcional), 'O...' (opcional con valor

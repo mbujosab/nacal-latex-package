@@ -3,6 +3,22 @@
 Cada versión tiene una etiqueta git con el mismo nombre (`v1.3.1`, `v1.4`…).
 En `~/texmf` solo se instalan versiones etiquetadas.
 
+## v2.6 (2026-12-11)
+
+Cambio visible, decidido por Marcos. Sale del encargo de la traducción
+del libro, que pedía «im» solo con la opción `eng`; Marcos prefirió la
+misma abreviatura en los dos idiomas.
+
+- `\imagen` imprime «im» (antes «imag»), con o sin la opción `eng`.
+- Pruebas: banco contra la candidata `v25` (misma instantánea de
+  fuentes): solo cambian `libro` y `libro-P`, en el apéndice del
+  capítulo 6 (las 6 apariciones de `\imagen`, cuatro páginas; mismo
+  número de páginas); el resto, idéntico. Seis exámenes AMC y las
+  2 155 fórmulas de los vídeos, idénticos. La edición inglesa no está
+  en la instantánea del banco: la recompila la traducción.
+- MathJax: `\imagen` no está entre las macros; solo cambia el número
+  de versión de `nacal-mathjax.js` y `.json`.
+
 ## v2.5 (2026-12-07)
 
 Cambio de comportamiento, aprobado por Marcos. Sale del aviso del libro

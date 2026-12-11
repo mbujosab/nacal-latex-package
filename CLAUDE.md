@@ -713,3 +713,10 @@ también los de `ectrnot`/`alprobnot`); sí en los robustos de LaTeX
 - Lección: un recorrido de token a token en expl3 con `\tl_head:n`/`\tl_tail:n`
   necesita tratar a mano los espacios (con expansión `f`); un primer intento
   entraba en bucle con `\Vect{ a}` y solo se vio en Econometría.
+
+## v2.6 (11/12/2026). «im» para la imagen
+
+Encargo de la traducción (`\imagen` con «im» en inglés). Marcos decidió
+«im» en los dos idiomas. Banco contra `v25`: solo cambian `libro` y
+`libro-P` (apéndice del capítulo 6); vídeos y AMC idénticos. La candidata
+`v26` del banco sirve de referencia.
