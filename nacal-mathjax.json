@@ -1,5 +1,5 @@
 {
- "version": "2026/12/07 v2.5",
+ "version": "2026/12/11 v2.6",
  "descripcion": "Macros del paquete nacal para MathJax. Reglas: https://github.com/mbujosab/nacal-latex-package/blob/main/mathjax/LEEME.org",
  "caja": {
   "nacalmin": "minusculas",

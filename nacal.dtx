@@ -18,7 +18,7 @@
 % \iffalse
 %<package>\NeedsTeXFormat{LaTeX2e}[2005/12/01]
 %<package>\ProvidesPackage{nacal}
-%<package>    [2026/12/07 v2.5 Notacion Asociativa para un Curso de Algebra Lineal]
+%<package>    [2026/12/11 v2.6 Notacion Asociativa para un Curso de Algebra Lineal]
 %<package>\RequirePackage{amsmath,amssymb}
 %<package>\RequirePackage{xcolor}
 %<package>\RequirePackage{xparse}
@@ -88,6 +88,7 @@
 % \changes{v2.3}{2026/11/20}{Más rápido: el cambio de caja guardado admite también argumentos con comandos protegidos o robustos}
 % \changes{v2.4}{2026/11/29}{Con la opción eng, \cs{rg} (y \cs{rango}) imprime «rank» y el espejo (\cs{EOEsu}, \cs{EOEg}\dots) «mir»}
 % \changes{v2.5}{2026/12/07}{El cambio de caja de \cs{Vect}, \cs{Mat}\dots{} ya no entra en los argumentos de otros comandos del paquete (ni en los de cualquier comando de \cs{NewDocumentCommand}); avisacaja sigue la misma regla}
+% \changes{v2.6}{2026/12/11}{\cs{imagen} imprime «im» (antes «imag»), en español y en inglés}
 %
 % \GetFileInfo{nacal.sty}
 %
@@ -10083,7 +10084,7 @@
 % \begin{macro}{\imagen}
 % Imagen de una función
 %    \begin{macrocode}
-\DeclareMathOperator{\imagen}{imag}
+\DeclareMathOperator{\imagen}{im}
 %    \end{macrocode}
 % \end{macro}
 %
