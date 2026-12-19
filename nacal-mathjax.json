@@ -6,6 +6,13 @@
   "nacalmay": "mayusculas"
  },
  "macros": {
+  "Cols": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\EspacioCol\\Parentesis*{#2}} {\\EspacioCol\\parentesis {#2}}"
+  },
   "Dim": {
    "firma": [
     "m",
@@ -13,6 +20,22 @@
     "m"
    ],
    "cuerpo": "\\mathop{#1}\\limits_{\\scriptscriptstyle #2\\times#3}"
+  },
+  "EV": {
+   "firma": [
+    "O",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\RidxE{\\mathcal{#3}}{\\scriptstyle{#1}}{#2}"
+  },
+  "EspacioCol": {
+   "firma": [],
+   "cuerpo": "\\operatorname{\\EV{C}}"
+  },
+  "EspacioNul": {
+   "firma": [],
+   "cuerpo": "\\operatorname{\\EV{N}}"
   },
   "Inv": {
    "firma": [
@@ -106,6 +129,15 @@
    ],
    "cuerpo": "\\Mat[#1]{#2}\\Mat[#3]{#4}"
   },
+  "MV": {
+   "firma": [
+    "O",
+    "m",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\Mat[#1]{#2}\\Vect[#3]{#4}"
+  },
   "Mat": {
    "firma": [
     "O",
@@ -153,6 +185,13 @@
    ],
    "cuerpo": "\\IfBooleanTF#1 {\\parentesis*{\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}} {\\parentesis {\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}}"
   },
+  "Nulls": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\EspacioNul\\Parentesis*{#2}} {\\EspacioNul\\parentesis {#2}}"
+  },
   "Parentesis": {
    "firma": [
     "s",
@@ -194,6 +233,28 @@
    "firma": [],
    "cuerpo": "{\\mathbb{R}}"
   },
+  "SEL": {
+   "firma": [
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\MV {#1}{#2}=\\Vect{#3}"
+  },
+  "SV": {
+   "firma": [
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\mathsf{\\nacalmay{#2}}_{#1}"
+  },
+  "Span": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\EV{L}\\Parentesis*{#2}} {\\EV{L}\\parentesis {#2}}"
+  },
   "T": {
    "firma": [],
    "cuerpo": "\\intercal"
@@ -219,6 +280,15 @@
     "m"
    ],
    "cuerpo": "\\IfBooleanTF#1 {\\Trans{{\\Parentesis*{#2}}}} {\\Trans{{\\Parentesis {#2}}}}"
+  },
+  "VM": {
+   "firma": [
+    "O",
+    "m",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\Vect[#1]{#2}\\Mat[#3]{#4}"
   },
   "Vect": {
    "firma": [
@@ -286,6 +356,24 @@
     "m"
    ],
    "cuerpo": "\\IfBooleanTF#1 {\\parentesis*{\\Vect[#2][#3]{#4}}} {\\parentesis {\\Vect[#2][#3]{#4}}}"
+  },
+  "cols": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Cols*{\\Mat{#2}}} {\\Cols {\\Mat{#2}}}"
+  },
+  "concat": {
+   "firma": [],
+   "cuerpo": "\\mathbin{+\\mkern-10mu+}"
+  },
+  "concatSV": {
+   "firma": [
+    "m",
+    "m"
+   ],
+   "cuerpo": "{#1}\\concat{#2}"
   },
   "eleM": {
    "firma": [
@@ -462,6 +550,13 @@
    "firma": [],
    "cuerpo": "\\hbox{-}"
   },
+  "nulls": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Nulls*{\\Mat{#2}}} {\\Nulls {\\Mat{#2}}}"
+  },
   "parentesis": {
    "firma": [
     "s",
@@ -479,6 +574,13 @@
   "rg": {
    "firma": [],
    "cuerpo": "\\operatorname{rg}"
+  },
+  "vect": {
+   "firma": [
+    "o",
+    "m"
+   ],
+   "cuerpo": "\\IfNoValueTF{#1} {\\vec{\\nacalmin{#2}}} {\\vec{\\nacalmin{#2}}_{#1}}"
   }
  },
  "eng": {

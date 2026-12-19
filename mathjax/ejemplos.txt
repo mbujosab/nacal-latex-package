@@ -37,3 +37,8 @@
 \Invp{\Mat{A}\Mat{B}}\quad\Invp*{\Mat{A}\Mat{B}}\quad\Inv{\Mat{A}}\quad\MN[2]{A}[k]{B}
 \InvMat{A}\Mat{A}=\Mat{I}\quad\InvMatp[k]{A}\quad\InvMatpE*[k]{A}\quad\TInvMat[k]{A}
 \Mat{\VectC{A}{j}}\quad\Mat{\eleVR{x}{i}}\quad\Vect{\Mat{A}}\quad\Mat{I\Vect{b}}\quad\Mat{\VectC[k]{a}{j}}\quad\Mat{\VectC{A}{j}[0,1)}
+\SEL{A}{x}{0}\quad\SEL{A}{x}{b}\quad\SEL{K}{x}{0}\quad\MV{E}{y}\quad\MV[k]{A}[i]{x}\quad\VM{x}{A}\quad\VM[k]{y}[i]{B}
+\nulls{A}\quad\nulls*{\Mat{A}\Mat{B}}\quad\Nulls{\MatT{A}}\quad\Nulls*{\MatT{A}}\quad\EV{N}\quad\EV[n][2]{V}
+\cols{A}\quad\cols*{A}\quad\Cols{\MatT{A}}\quad\Cols*{\MatT{A}}\quad\Span{\SV{A}}\quad\Span*{\Vect{a},\Vect{b}}
+\SV{A}\quad\SV{a}\quad\SV[k]{B}\quad\concatSV{\SV{A}}{\SV{B}}\quad\SV{A}\concat\SV{B}\quad x_{\SV{A}\concat\SV{B}}
+\vect{x}\quad\vect{X}\quad\vect[i]{v}\quad\vect{\alpha}+\vect{w}\quad\Span{\vect{v},\vect{w}}

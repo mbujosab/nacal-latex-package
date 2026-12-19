@@ -33,3 +33,15 @@ TInvMat
 Inv
 Invp
 MN
+SEL
+MV
+nulls
+Nulls
+EV
+cols
+Cols
+VM
+SV
+Span
+concatSV
+vect

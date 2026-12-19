@@ -22,7 +22,11 @@
   // argumento: 's' (asterisco), 'o' (opcional), 'O...' (opcional con valor
   // por defecto), 'm' (obligatorio). El cuerpo es el de nacal.sty.
   var DEFS = {
+    "Cols": [["s","m"],"\\IfBooleanTF#1 {\\EspacioCol\\Parentesis*{#2}} {\\EspacioCol\\parentesis {#2}}"],
     "Dim": [["m","m","m"],"\\mathop{#1}\\limits_{\\scriptscriptstyle #2\\times#3}"],
+    "EV": [["O","O","m"],"\\RidxE{\\mathcal{#3}}{\\scriptstyle{#1}}{#2}"],
+    "EspacioCol": [[],"\\operatorname{\\EV{C}}"],
+    "EspacioNul": [[],"\\operatorname{\\EV{N}}"],
     "Inv": [["m"],"\\RidxE{#1}{}{\\minus1}"],
     "InvMat": [["O","m"],"\\RidxE{\\Mat{#2}}{#1}{\\minus1}"],
     "InvMatT": [["s","o","m"],"\\IfBooleanTF#1 {\\InvP*{ \\MatT[#2]{#3} }} {\\Invp { \\MatT[#2]{#3} }}"],
@@ -35,22 +39,28 @@
     "Lidx": [["m","m"],"\\LidxE {#1}{#2}{}"],
     "LidxE": [["m","m","m"],"{\\leftidx{_{#2}^{}}{{#1}}{_{ }^{#3}}}"],
     "MN": [["O","m","O","m"],"\\Mat[#1]{#2}\\Mat[#3]{#4}"],
+    "MV": [["O","m","O","m"],"\\Mat[#1]{#2}\\Vect[#3]{#4}"],
     "Mat": [["O","m"],"\\Ridx{\\boldsymbol{\\mathsf{\\nacalmay{#2}}}}{#1}"],
     "MatP": [["s","o","m"],"\\IfBooleanTF#1 {\\Parentesis*{\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}} {\\Parentesis {\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}}"],
     "MatT": [["O","m"],"\\RidxE{\\Mat{#2}}{#1}{\\T}"],
     "MatTpE": [["s","O","m"],"\\IfBooleanTF#1 {\\RidxEpE*{\\Mat{#3}}{#2}{\\T}} {\\RidxEpE*{\\Mat{#3}}{#2}{\\T}}"],
     "Matdim": [["o","m","m","m"],"\\Dim{\\Mat[#1]{#2}}{#3}{#4}"],
     "Matp": [["s","o","m"],"\\IfBooleanTF#1 {\\parentesis*{\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}} {\\parentesis {\\IfNoValueTF{#2}{\\Mat{#3}}{\\Mat[#2]{#3}}}}"],
+    "Nulls": [["s","m"],"\\IfBooleanTF#1 {\\EspacioNul\\Parentesis*{#2}} {\\EspacioNul\\parentesis {#2}}"],
     "Parentesis": [["s","m"],"\\IfBooleanTF#1 {\\left( #2 \\right)} { \\Big( #2 \\Big)}"],
     "R": [["O"],"{\\Rr}^{#1}"],
     "Ridx": [["m","m"],"\\RidxE {#1}{#2}{}"],
     "RidxE": [["m","m","m"],"{{#1}_{#2}^{#3}}"],
     "RidxEpE": [["s","m","m","m"],"\\IfBooleanTF#1 {\\parentesis*{\\RidxE{#2}{#3}{#4}}} {\\parentesis {\\RidxE{#2}{#3}{#4}}}"],
     "Rr": [[],"{\\mathbb{R}}"],
+    "SEL": [["m","m","m"],"\\MV {#1}{#2}=\\Vect{#3}"],
+    "SV": [["O","m"],"\\mathsf{\\nacalmay{#2}}_{#1}"],
+    "Span": [["s","m"],"\\IfBooleanTF#1 {\\EV{L}\\Parentesis*{#2}} {\\EV{L}\\parentesis {#2}}"],
     "T": [[],"\\intercal"],
     "TInvMat": [["s","o","m"],"\\IfBooleanTF#1 {\\Trans{\\left.\\InvMatpE*[#2]{#3}\\!\\right.}} {\\Trans{ \\InvMatpE [#2]{#3}}}"],
     "Trans": [["s","m"],"\\IfBooleanTF#1 {\\RidxE{#2\\big.}{}{\\T} } {\\RidxE{#2}{}{\\T} }"],
     "TransP": [["s","m"],"\\IfBooleanTF#1 {\\Trans{{\\Parentesis*{#2}}}} {\\Trans{{\\Parentesis {#2}}}}"],
+    "VM": [["O","m","O","m"],"\\Vect[#1]{#2}\\Mat[#3]{#4}"],
     "Vect": [["O","O","m"],"\\RidxE{\\boldsymbol{\\nacalmin{#3}}}{#1}{\\boldsymbol{#2}}"],
     "VectC": [["o","m","m"],"\\IfNoValueTF{#1} {\\elemR {\\Mat {#2}}{#3}} {\\elemRp*{\\Mat[#1]{#2}}{#3}}"],
     "VectCpE": [["s","o","m","m"],"\\IfBooleanTF#1 {\\elemRpE*{\\IfNoValueTF{#2} {\\Mat {#3}} {\\Matp*[#2]{#3}}}{#4}} {\\elemRpE {\\IfNoValueTF{#2} {\\Mat {#3}} {\\Matp*[#2]{#3}}}{#4}}"],
@@ -59,6 +69,9 @@
     "VectTC": [["o","m","m"],"\\IfNoValueTF{#1} {\\elemR {\\MatTpE* {#2}}{#3}} {\\elemRp*{\\MatT[#1]{#2}}{#3}}"],
     "VectTF": [["o","m","m"],"\\IfNoValueTF{#1} {\\elemL {\\MatTpE* {#2}}{#3}} {\\elemLp*{\\MatT[#1]{#2}}{#3}}"],
     "Vectp": [["s","O","O","m"],"\\IfBooleanTF#1 {\\parentesis*{\\Vect[#2][#3]{#4}}} {\\parentesis {\\Vect[#2][#3]{#4}}}"],
+    "cols": [["s","m"],"\\IfBooleanTF#1 {\\Cols*{\\Mat{#2}}} {\\Cols {\\Mat{#2}}}"],
+    "concat": [[],"\\mathbin{+\\mkern-10mu+}"],
+    "concatSV": [["m","m"],"{#1}\\concat{#2}"],
     "eleM": [["o","m","m","m"],"\\elemLR {\\IfNoValueTF{#1} {\\Mat {#2}} {\\MatP*[#1]{#2}} }{#3}{#4}"],
     "eleMT": [["o","m","m","m"],"\\elemLRP*{\\MatT[#1]{#2}}{#3}{#4}"],
     "eleVL": [["o","m","m"],"\\IfNoValueTF{#1} {\\elemL {\\Vect {#2}}{#3}} {\\elemLP*{\\Vect[#1]{#2}}{#3}}"],
@@ -82,9 +95,11 @@
     "getitemR": [["m"],"\\getItem {#1}"],
     "leftidx": [["m","m","m"],"{\\vphantom{#2}}#1#2#3"],
     "minus": [[],"\\hbox{-}"],
+    "nulls": [["s","m"],"\\IfBooleanTF#1 {\\Nulls*{\\Mat{#2}}} {\\Nulls {\\Mat{#2}}}"],
     "parentesis": [["s","m"],"\\IfBooleanTF#1 { ( #2 ) } { \\big( #2 \\big)}"],
     "rango": [["s","m"],"\\IfBooleanTF#1 {\\rg{\\Parentesis*{#2}}} {\\rg{\\parentesis {#2}}}"],
-    "rg": [[],"\\operatorname{rg}"]
+    "rg": [[],"\\operatorname{rg}"],
+    "vect": [["o","m"],"\\IfNoValueTF{#1} {\\vec{\\nacalmin{#2}}} {\\vec{\\nacalmin{#2}}_{#1}}"]
   };
 
   // Cambio de caja (\nacal@min y \nacal@may del paquete): nombre: función.

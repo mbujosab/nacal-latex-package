@@ -22,6 +22,12 @@ const AJUSTES = {
   RidxE: ['mmm', '{{#1}_{#2}^{#3}}'],
   // Del paquete leftidx, que MathJax no tiene.
   leftidx: ['mmm', '{\\vphantom{#2}}#1#2#3'],
+  // \vv es del paquete esvect, que MathJax no tiene; \vec es lo más parecido
+  // en letras sueltas (decidido por Marcos el 19/12/2026).
+  vect: ['om', '\\IfNoValueTF{#1} {\\vec{\\nacalmin{#2}}} {\\vec{\\nacalmin{#2}}_{#1}}'],
+  // En el paquete se dibuja con picture y \mathpalette; dos «+» superpuestos
+  // se parecen (decidido por Marcos el 19/12/2026).
+  concat: ['', '\\mathbin{+\\mkern-10mu+}'],
 };
 // Comandos internos (con @, que MathJax no admite en un nombre) y el nombre
 // con el que los define plantilla.js.
