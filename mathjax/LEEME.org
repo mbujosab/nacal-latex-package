@@ -100,8 +100,8 @@ Es la regla del paquete desde la v2.5; en los comandos de MathJax, como
 
 * Qué comandos define
 
-Los de =macros.txt= (hoy 32: los que usan las páginas de los vídeos y los
-Notebooks) y los del paquete de los que dependen; en total 63. En la consola del navegador,
+Los de =macros.txt= (hoy 44: los que usan las páginas de los vídeos y los
+Notebooks) y los del paquete de los que dependen; en total 78. En la consola del navegador,
 =nacalMathJax.macros= da la lista y =nacalMathJax.version= la versión de
 =nacal.sty= de la que salen.
 
@@ -130,6 +130,10 @@ MathJax no tiene:
 
 - =\RidxE=: en el paquete compone antes el argumento en una caja.
 - =\leftidx=: es de otro paquete de LaTeX.
+- =\vect=: en el paquete usa =\vv= (de =esvect=); aquí =\vec=, que se
+  parece en letras sueltas (con varias letras la flecha no se estira).
+- =\concat=: en el paquete se dibuja con =picture= y =\mathpalette=; aquí
+  =\mathbin{+\mkern-10mu+}=, algo mayor que el de LaTeX.
 - El cambio de caja (=\nacal@min=, =\nacal@may=) lo hace =plantilla.js=.
 - =\eng{español}{inglés}= se resuelve al generar: el español en =macros=
   (y en =nacal-mathjax.js=), el inglés en =eng=.
@@ -140,8 +144,8 @@ etiquetarla.
 * Cómo se añaden comandos
 
 Añadir el nombre a =macros.txt=, =make mathjax= y pasar la prueba. Si el
-comando usa algo que MathJax no tiene (fuentes de =mathabx=, =\vv=, el
-dibujo de =\concat=), el generador o la prueba lo dicen, y hace falta un
+comando usa algo que MathJax no tiene (fuentes de =mathabx=, comandos de otros
+paquetes, dibujos con =picture=), el generador o la prueba lo dicen, y hace falta un
 ajuste nuevo.
 
 * Cómo se prueba
@@ -171,3 +175,4 @@ para mirar el resultado en el navegador y compararlo con LaTeX.
   un paréntesis un paso mayor o menor que LaTeX (con subíndices dentro,
   LaTeX suele darlo mayor: =\elemRPE*{\Mat{I}}{j}=).
 - La opción =avisacaja= no existe aquí.
+- =\vect= y =\concat= son aproximaciones (ver los ajustes).
