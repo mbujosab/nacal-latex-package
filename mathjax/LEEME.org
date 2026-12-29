@@ -100,8 +100,8 @@ Es la regla del paquete desde la v2.5; en los comandos de MathJax, como
 
 * Qué comandos define
 
-Los de =macros.txt= (hoy 44: los que usan las páginas de los vídeos y los
-Notebooks) y los del paquete de los que dependen; en total 78. En la consola del navegador,
+Los de =macros.txt= (hoy 60: los que usan las páginas de los vídeos, los
+Notebooks y el banco de preguntas) y los del paquete de los que dependen; en total 96. En la consola del navegador,
 =nacalMathJax.macros= da la lista y =nacalMathJax.version= la versión de
 =nacal.sty= de la que salen.
 
