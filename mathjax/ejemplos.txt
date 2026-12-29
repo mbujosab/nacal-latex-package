@@ -42,3 +42,6 @@
 \cols{A}\quad\cols*{A}\quad\Cols{\MatT{A}}\quad\Cols*{\MatT{A}}\quad\Span{\SV{A}}\quad\Span*{\Vect{a},\Vect{b}}
 \SV{A}\quad\SV{a}\quad\SV[k]{B}\quad\concatSV{\SV{A}}{\SV{B}}\quad\SV{A}\concat\SV{B}\quad x_{\SV{A}\concat\SV{B}}
 \vect{x}\quad\vect{X}\quad\vect[i]{v}\quad\vect{\alpha}+\vect{w}\quad\Span{\vect{v},\vect{w}}
+\VectFpE{A}{k}=\elemLpE{\Mat{A}}{k}\quad\VectFpE*[n]{A}{k}\quad\VectFp{A}{k}\quad\VectCp{A}{k}\quad\VectFP{A}{k}\quad\VectCP*{A}{k}
+\VectFPE[n]{A}{k}\quad\VectCPE[n]{A}{k}\quad\eleVLp{a}{i}\quad\eleVLpE{a}{i}\quad\eleVRp*{a}{i}
+\eleMp{A}{i}{j}\quad\eleMpE[k]{A}{i}{j}\quad\elemLRp{\Mat{A}\Mat{B}}{i}{j}\quad\elemLRpE*{\Mat{A}}{i}{j}\quad\MatTp{A}\quad\Matdimp{A}{m}{n}

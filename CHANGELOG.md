@@ -3,6 +3,20 @@
 Cada versión tiene una etiqueta git con el mismo nombre (`v1.3.1`, `v1.4`…).
 En `~/texmf` solo se instalan versiones etiquetadas.
 
+## Macros para MathJax: variantes con paréntesis (2026-12-29)
+
+No es una versión del paquete: `nacal.sty` no cambia. Encargo del banco de
+preguntas (`qbank-matematicasII`), donde `\VectFpE` llegaba sin expandir
+al XML de Moodle.
+
+- Dieciséis macros pedidas nuevas en `nacal-mathjax.js` y `.json`:
+  `\VectFp`, `\VectFP`, `\VectFpE`, `\VectFPE`, `\VectCp`, `\VectCP`,
+  `\VectCPE`, `\eleMp`, `\eleMpE`, `\eleVLp`, `\eleVLpE`, `\eleVRp`,
+  `\elemLRp`, `\elemLRpE`, `\MatTp` y `\Matdimp`. Con las de las que
+  dependen, 96 en total; las 78 anteriores no cambian.
+- Pruebas: `mathjax/prueba.mjs` (45 fórmulas y 238 llamadas, sin errores
+  con MathJax 3.2.2, idénticas pasadas por `expande.py`).
+
 ## v2.6 (2026-12-11)
 
 Cambio visible, decidido por Marcos. Sale del encargo de la traducción
