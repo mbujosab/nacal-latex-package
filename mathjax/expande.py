@@ -30,8 +30,11 @@ def _blancos(s, p):
 
 
 def _hasta_cierre(s, p, abre, cierra):
-    """s[p] == abre. Devuelve (contenido, posición tras el cierre)."""
-    nivel, i = 0, p
+    """s[p] == abre. Devuelve (contenido, posición tras el cierre).
+
+    Como en xparse, un opcional puede llevar otros corchetes emparejados
+    dentro: \\TrC[\\SOEg[1][p]]{A}."""
+    nivel, corchetes, i = 0, 0, p
     while i < len(s):
         c = s[i]
         if c == '\\':
@@ -40,8 +43,12 @@ def _hasta_cierre(s, p, abre, cierra):
             nivel += 1
         elif c == '}':
             nivel -= 1
+        elif c == '[' and nivel == 0:
+            corchetes += 1
+        elif c == ']' and nivel == 0:
+            corchetes -= 1
         if (abre == '{' and c == '}' and nivel == 0) or \
-           (abre == '[' and c == ']' and nivel == 0 and i > p):
+           (abre == '[' and c == ']' and nivel == 0 and corchetes == 0):
             return s[p + 1:i], i + 1
         i += 1
     raise ValueError('falta %s en: %s' % (cierra, s[p:]))
@@ -185,6 +192,9 @@ class Expansor:
             resto = s[p:]
             if re.search(r'\\[a-zA-Z]+$', texto) and resto[:1].isalpha():
                 texto += ' '
+            # ni el resultado al comando anterior (\quad\eleMM{A}{i}{j})
+            if texto[:1].isalpha() and re.search(r'\\[a-zA-Z]+$', s[:m.start()]):
+                texto = ' ' + texto
             s = s[:m.start()] + texto + resto
             i = m.start()
         raise ValueError('demasiadas sustituciones (¿definición circular?)')

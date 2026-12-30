@@ -60,16 +60,31 @@
   }
 
   // Fin del grupo {...} o [...] que empieza en p (posición tras el cierre).
+  // Como en xparse, un [...] puede llevar otros corchetes emparejados dentro.
+  // Si no se cierra, devuelve -1.
   function cierre(s, p) {
-    var nivel = 0, i = p, abre = s.charAt(p);
+    var nivel = 0, corchetes = 0, i = p, abre = s.charAt(p);
     for (; i < s.length; i++) {
       var c = s.charAt(i);
       if (c === '\\') i++;
       else if (c === '{') nivel++;
       else if (c === '}') { if (--nivel === 0 && abre === '{') return i + 1; }
-      else if (c === ']' && nivel === 0 && abre === '[') return i + 1;
+      else if (c === '[' && nivel === 0) corchetes++;
+      else if (c === ']' && nivel === 0) { if (--corchetes === 0 && abre === '[') return i + 1; }
     }
-    return s.length;
+    return -1;
+  }
+
+  // Argumento opcional: su contenido, o undefined si no lo hay. No se usa
+  // GetBrackets de MathJax porque no empareja los corchetes interiores
+  // (\TrC[\SOEg[1][p]]{A}); si no hay cierre, que dé él su error.
+  function opcional(parser, cs) {
+    if (parser.GetNext() !== '[') return undefined;
+    var fin = cierre(parser.string, parser.i);
+    if (fin < 0) return parser.GetBrackets(cs);
+    var v = parser.string.slice(parser.i + 1, fin - 1);
+    parser.i = fin;
+    return v;
   }
 
   // Cambia la caja de las letras, sin tocar los nombres de los comandos ni
@@ -85,6 +100,7 @@
         salta = DEFS.hasOwnProperty(m[1]) || CAJA.hasOwnProperty(m[1]);
       } else if (salta && (c === '{' || c === '[')) {
         var fin = cierre(s, i);
+        if (fin < 0) fin = s.length;
         sal += s.slice(i, fin); i = fin;
       } else if (salta && (c === '*' || /\s/.test(c))) {
         sal += c; i++;
@@ -120,7 +136,7 @@
       } else if (t === 'm') {
         v = parser.GetArgument(cs);
       } else {
-        v = parser.GetBrackets(cs);
+        v = opcional(parser, cs);
         // Como en xparse: un opcional que recibe la marca cuenta como ausente.
         if (v == null || v.trim() === NOVALOR) v = undefined;
         if (t === 'O' && v === undefined) v = firma[k].slice(1);

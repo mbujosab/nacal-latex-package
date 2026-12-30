@@ -45,3 +45,13 @@
 \VectFpE{A}{k}=\elemLpE{\Mat{A}}{k}\quad\VectFpE*[n]{A}{k}\quad\VectFp{A}{k}\quad\VectCp{A}{k}\quad\VectFP{A}{k}\quad\VectCP*{A}{k}
 \VectFPE[n]{A}{k}\quad\VectCPE[n]{A}{k}\quad\eleVLp{a}{i}\quad\eleVLpE{a}{i}\quad\eleVRp*{a}{i}
 \eleMp{A}{i}{j}\quad\eleMpE[k]{A}{i}{j}\quad\elemLRp{\Mat{A}\Mat{B}}{i}{j}\quad\elemLRpE*{\Mat{A}}{i}{j}\quad\MatTp{A}\quad\Matdimp{A}{m}{n}
+\TESC{\lambda}{i}{j}{\Mat{A}}\quad\TESF{\lambda}{i}{j}{\Mat{A}}\quad\TEPC{\alpha}{j}{\Mat{A}}\quad\TEPF{\alpha}{j}{\Mat{A}}\quad\TEIC{i}{j}{\Mat{A}}\quad\TEIF{i}{j}{\Mat{A}}
+\TESCp{-2}{1}{3}{\Mat{A}\Mat{B}}\quad\TESCpE*{-2}{1}{3}{\Mat{I}}\quad\TESFp*{-2}{1}{3}{\Mat{A}\Mat{B}}\quad\TEPCPE{5}{2}{\Mat{I}}
+\TrC{\Mat{A}}\quad\TrF{\Mat{A}}\quad\TrFC{\Mat{A}}\quad\TrCpE{\Mat{I}}\quad\TrC[\OEsu{2}{1}{3}\OEpr{5}{2}]{\Mat{A}}
+\TrC[\SOEg[1][p]]{\Mat{A}}\quad\TrF[\SOEg[k][1]]{\Mat{A}}\quad\TrFC[\SOEg[1][p]][\SOEg[p][q][']]{\Mat{A}}\quad\TrCp*[\InvOEg[k]\cdots\InvOEg[1]]{\Mat{A}}
+\TEC{\Mat{A}}\quad\TEC[k]{\Mat{A}}\quad\TEC[k][']{\Mat{A}}\quad\TECpE[k]{\Mat{I}}\quad\TEF[k]{\Mat{A}}\quad\InvTEC[k]{\Mat{A}}\quad\ETEF[k]{\Mat{A}}\quad\EInvTEF[k]{\Mat{A}}
+\SITEC{1}{k}{\Mat{A}}\quad\SITEF{k}{1}{\Mat{A}}\quad\SITEFC{1}{k}{\Mat{A}}\quad\SITEFCR{1}{k}{\Mat{A}}\quad\SITECpE{1}{k}{\Mat{I}}
+\OEg\quad\OEg[k]\quad\InvOEg[k]\quad\EOEg[k]\quad\SOEg\quad\OpE{\su{\lambda}{i}{j}}\quad\OEsu{-\frac{1}{2}}{1}{3}\quad\EOEsu{2}{1}{3}
+\Mint{i}{j}\quad\MintT{i}{j}\quad\MP\quad\MPT\quad\PC{\Mat{A}}\quad\PF{\Mat{A}}\quad\su{\lambda}{i}{j}\quad\pr{\alpha}{j}\quad\pe{i}{j}
+\dotprod{a}{b}\quad\dotprod[i]{a}[j]{b}\quad\dotProd{\VectF{A}{i}}{\Vect{x}}\quad\MTV{A}{b}\quad\MTM{A}\quad\MMT{A}\quad\MMT[k]{A}
+\MVectC{A}{j}\quad\MVectC*{A}{j}\quad\MVectFT{A}{i}\quad\eleMM{A}{i}{j}\quad\mifun{f}{\EV{D}}{\EV{V}}\quad\mifun*{f}{\R[n]}{\R[m]}\quad\Z\quad\Z[n]
