@@ -130,8 +130,8 @@ repositorios ni `~/texmf`. Todas: `instantanea`, `generar DIR NOMBRE`,
   `banco.sh` lanza 10 procesos.
 - Antes de instalar: las tres primeras (unos 5 minutos en total). La cuarta, si
   el cambio puede afectar a Moodle o Marcos lo pide.
-- Los `.sty` de cada candidata están en `sty/v23` a `sty/v26`. `ref2` es la
-  referencia de la v2.3: ya no coincide en lo que cambiaron la v2.4 y la v2.6.
+- Los `.sty` de cada candidata están en `sty/v23` a `sty/v26`. Los resultados
+  anteriores a `v26` se borraron el 30/12/2026.
 - Si cambian las fuentes: `instantanea`, `preparar` y rehacer la referencia con
   la versión instalada (unos 12 minutos). Un error de `rsync` en `instantanea`
   indica que un repositorio ha cambiado de estructura: el banco seguiría con la
@@ -185,8 +185,9 @@ repositorios ni `~/texmf`. Todas: `instantanea`, `generar DIR NOMBRE`,
 ## `~/temporal`
 
 - De esta sesión: `nacal-banco`, `nacal-mathjax` (MathJax de npm),
-  `nacal-instalada-v*`, `ectrnot-instalada-v1.0`, `nacal-moodle-congelado`,
-  `nacal-guiones-v23`, `estrategia-fable` (plan y copias previas de ficheros
-  que no estaban en git) y `Econometria-copia-2026-11-05`.
+  `nacal-instalada-v2.5` (para volver atrás; las anteriores se sacan de su
+  etiqueta de git), `nacal-moodle-congelado`, `estrategia-fable` (plan y copias
+  previas de ficheros que no estaban en git: no borrar) y
+  `Econometria-copia-2026-11-05` (ficheros de Marcos).
 - Lo demás es de otras sesiones o de Marcos: no tocarlo.
 - Para borrar, dar rutas literales: el `rm -rf` con variables está bloqueado.
