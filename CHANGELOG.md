@@ -3,6 +3,27 @@
 Cada versión tiene una etiqueta git con el mismo nombre (`v1.3.1`, `v1.4`…).
 En `~/texmf` solo se instalan versiones etiquetadas.
 
+## Macros para MathJax: transformaciones elementales (2026-12-30)
+
+No es una versión del paquete: `nacal.sty` no cambia. Encargo del banco de
+preguntas (`qbank-matematicasII`, lecciones 2 a 6).
+
+- Nuevas en `nacal-mathjax.js` y `.json`: la familia entera de
+  operaciones y transformaciones elementales (201 comandos: filas,
+  columnas, espejos, inversas, sucesiones y variantes con paréntesis) y
+  `\dotprod`, `\dotProd`, `\MTV`, `\MTM`, `\MMT`, `\MVectC`, `\MVectFT`,
+  `\eleMM`, `\mifun` y `\Z`. Con las de las que dependen, 318 en total;
+  las 96 anteriores no cambian.
+- `plantilla.js` y `expande.py` admiten corchetes dentro de un argumento
+  opcional, como LaTeX: `\TrC[\SOEg[1][p]]{A}`.
+- `expande.py` ya no pega una letra al comando anterior
+  (`\quad\eleMM{A}{i}{j}` daba `\quada`).
+- En MathJax el subíndice de τ va sin el `\!` del paquete (se montaba).
+- Pruebas: `mathjax/prueba.mjs` (55 fórmulas y 778 llamadas, sin errores con
+  MathJax 3.2.2 y 4.1.3, idénticas pasadas por `expande.py`). Las 283
+  fórmulas de la prueba anterior se expanden igual que antes, en español y
+  en inglés. Las fórmulas nuevas, comparadas a la vista con LaTeX.
+
 ## Macros para MathJax: variantes con paréntesis (2026-12-29)
 
 No es una versión del paquete: `nacal.sty` no cambia. Encargo del banco de

@@ -28,6 +28,10 @@ const AJUSTES = {
   // En el paquete se dibuja con picture y \mathpalette; dos «+» superpuestos
   // se parecen (decidido por Marcos el 19/12/2026).
   concat: ['', '\\mathbin{+\\mkern-10mu+}'],
+  // En el paquete el subíndice empieza con \! (compensa el hueco que LaTeX
+  // deja tras la τ); MathJax no deja ese hueco y el índice se montaría.
+  OEg: ['O{}O{}', '\\RidxE{\\TrEl}{#1}{#2}'],
+  dOEgE: ['mm', '\\RidxE{\\TrEl}{#1}{#2}'],
 };
 // Comandos internos (con @, que MathJax no admite en un nombre) y el nombre
 // con el que los define plantilla.js.
@@ -64,6 +68,10 @@ function limpia(cuerpo) {
       s = s.slice(0, p) + '\\' + a + s.slice(g[1]);
     }
   }
+  // La misma operación sin los avisos (\eleMM): \nacal@caja\lowercase
+  // \MakeLowercase{m}{texto}.
+  s = s.replace(/\\nacal@caja\s*\\lowercase\s*\\MakeLowercase\s*\{m\}/g, '\\nacalmin')
+    .replace(/\\nacal@caja\s*\\uppercase\s*\\MakeUppercase\s*\{M\}/g, '\\nacalmay');
   return s.replace(/\s+/g, ' ').trim();
 }
 
@@ -130,7 +138,8 @@ function incluye(nombre, quien) {
   if (!origen) throw new Error(`\\${nombre} no está definida en nacal.sty con \\NewDocumentCommand`);
   enCurso.add(nombre);
   const cuerpo = AJUSTES[nombre] ? origen[1] : limpia(origen[1]);
-  for (const [, cs] of cuerpo.matchAll(/\\([a-zA-Z]+)/g)) {
+  // También las de los valores por defecto de la firma (\TrC: O{\SOEg}).
+  for (const [, cs] of (origen[0] + ' ' + cuerpo).matchAll(/\\([a-zA-Z]+)/g)) {
     if (AJUSTES[cs] || paquete[cs]) incluye(cs, nombre);
   }
   if (/\\[a-zA-Z]*@/.test(cuerpo)) {
