@@ -273,3 +273,10 @@ dTrFCp
 dTrFCP
 dTrFCpE
 dTrFCPE
+# Lecciones 11 a 13 (banco de preguntas, 31/12/2026)
+norma
+modulus
+SELTP
+VEstmc
+InvMTM
+MInvMTMMT

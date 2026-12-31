@@ -32,6 +32,10 @@ const AJUSTES = {
   // deja tras la τ); MathJax no deja ese hueco y el índice se montaría.
   OEg: ['O{}O{}', '\\RidxE{\\TrEl}{#1}{#2}'],
   dOEgE: ['mm', '\\RidxE{\\TrEl}{#1}{#2}'],
+  // En el paquete el subíndice es _{\scriptstyle{#2}}: sin opcional no queda
+  // _{} y no se quitaría (MathJax deja un hueco). Un subíndice ya va en ese
+  // tamaño, así que \scriptstyle sobra.
+  norma: ['sO{}m', '\\IfBooleanTF#1 {{\\left\\lVert{#3}\\right\\rVert}_{#2}} {{\\lVert{#3}\\rVert}_{#2}}'],
 };
 // Comandos internos (con @, que MathJax no admite en un nombre) y el nombre
 // con el que los define plantilla.js.
