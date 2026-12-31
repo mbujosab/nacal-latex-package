@@ -105,9 +105,9 @@ Es la regla del paquete desde la v2.5; en los comandos de MathJax, como
 
 * Qué comandos define
 
-Los de =macros.txt= (hoy 270: los que usan las páginas de los vídeos, los
+Los de =macros.txt= (hoy 276: los que usan las páginas de los vídeos, los
 Notebooks y el banco de preguntas, y la familia entera de las
-transformaciones elementales) y los del paquete de los que dependen; en total 318. En la consola del navegador,
+transformaciones elementales) y los del paquete de los que dependen; en total 331. En la consola del navegador,
 =nacalMathJax.macros= da la lista y =nacalMathJax.version= la versión de
 =nacal.sty= de la que salen.
 
@@ -142,6 +142,8 @@ MathJax no tiene:
   =\mathbin{+\mkern-10mu+}=, algo mayor que el de LaTeX.
 - =\OEg= y =\dOEgE=: sin el =\!= con que empieza el subíndice de τ en el
   paquete; en MathJax el índice se montaba sobre la τ.
+- =\norma=: sin el =\scriptstyle= del subíndice, que impedía quitarlo cuando
+  está vacío; el tamaño del subíndice es el mismo.
 - El cambio de caja (=\nacal@min=, =\nacal@may=) lo hace =plantilla.js=.
 - =\eng{español}{inglés}= se resuelve al generar: el español en =macros=
   (y en =nacal-mathjax.js=), el inglés en =eng=.
@@ -182,5 +184,7 @@ para mirar el resultado en el navegador y compararlo con LaTeX.
 - =\left(= y =\right)= crecen según las reglas de MathJax, que a veces dan
   un paréntesis un paso mayor o menor que LaTeX (con subíndices dentro,
   LaTeX suele darlo mayor: =\elemRPE*{\Mat{I}}{j}=).
+- =\widehat= se estira sobre el subíndice: =\VEstmc[i]{x}= lleva un
+  sombrero más ancho que en LaTeX.
 - La opción =avisacaja= no existe aquí.
 - =\vect= y =\concat= son aproximaciones (ver los ajustes).

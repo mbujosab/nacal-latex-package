@@ -3,6 +3,21 @@
 Cada versión tiene una etiqueta git con el mismo nombre (`v1.3.1`, `v1.4`…).
 En `~/texmf` solo se instalan versiones etiquetadas.
 
+## Macros para MathJax: normas, proyecciones y sistemas (2026-12-31)
+
+No es una versión del paquete: `nacal.sty` no cambia. Encargo del banco de
+preguntas (`qbank-matematicasII`, lecciones 11 a 13).
+
+- Nuevas en `nacal-mathjax.js` y `.json`: `\norma`, `\modulus`, `\SELTP`,
+  `\VEstmc`, `\InvMTM` y `\MInvMTMMT`. Con las de las que dependen, 331 en
+  total; las 318 anteriores no cambian.
+- `\norma` lleva un ajuste a mano en `genera.mjs`: sin el `\scriptstyle` del
+  subíndice, que dejaba un hueco en MathJax cuando no hay opcional.
+- Pruebas: `mathjax/prueba.mjs` (59 fórmulas y 820 llamadas, sin errores con
+  MathJax 3.2.2 y 4, idénticas pasadas por `expande.py`). Las 833 fórmulas
+  de la prueba anterior se expanden igual que antes, en español y en inglés.
+  Las nuevas, comparadas a la vista con LaTeX.
+
 ## Macros para MathJax: transformaciones elementales (2026-12-30)
 
 No es una versión del paquete: `nacal.sty` no cambia. Encargo del banco de

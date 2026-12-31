@@ -170,7 +170,7 @@ repositorios ni `~/texmf`. Todas: `instantanea`, `generar DIR NOMBRE`,
 - `nacal-mathjax.js` (páginas web) y `nacal-mathjax.json` con
   `mathjax/expande.py` (Notebooks y banco de preguntas, que guardan su propia
   copia de los dos ficheros). El `.js` y el `.json` **se generan** con
-  `make mathjax` desde `nacal.sty`: 318 macros el 30/12/2026.
+  `make mathjax` desde `nacal.sty`: 331 macros el 31/12/2026.
 - Para añadir macros: nombre en `mathjax/macros.txt`, un ejemplo en
   `mathjax/ejemplos.txt`, `make mathjax` y
   `node mathjax/prueba.mjs ~/temporal/nacal-mathjax`. Comprobar además que las

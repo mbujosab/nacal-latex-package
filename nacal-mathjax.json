@@ -240,11 +240,25 @@
    "firma": [],
    "cuerpo": "\\operatorname{\\EV{N}}"
   },
+  "Estmc": {
+   "firma": [
+    "m"
+   ],
+   "cuerpo": "\\widehat{#1}"
+  },
   "Inv": {
    "firma": [
     "m"
    ],
    "cuerpo": "\\RidxE{#1}{}{\\minus1}"
+  },
+  "InvMTM": {
+   "firma": [
+    "s",
+    "o",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\InvP*{ \\MTM[#2]{#3} }} {\\Invp { \\MTM[#2]{#3} }}"
   },
   "InvMat": {
    "firma": [
@@ -439,6 +453,14 @@
    ],
    "cuerpo": "\\IfBooleanTF#1 {\\parentesis*{\\Lidx{#2}{#3}}} {\\parentesis {\\Lidx{#2}{#3}}}"
   },
+  "MInvMTMMT": {
+   "firma": [
+    "s",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\MVect[#2]{#3}\\Invp{\\VTV[#2]{#3}}\\MVectT[#2]{#3}} {\\Mat[#2]{#3}\\InvMTM[#2]{#3}\\MatT[#2]{#3}}"
+  },
   "MMT": {
    "firma": [
     "O",
@@ -497,6 +519,16 @@
    ],
    "cuerpo": "\\MatT[#1]{#2}\\Vect[#3]{#4}"
   },
+  "MTVP": {
+   "firma": [
+    "s",
+    "O",
+    "m",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\MatTPE*[#2]{#3}\\Vect[#4]{#5}} {\\MatTPE [#2]{#3}\\Vect[#4]{#5}}"
+  },
   "MV": {
    "firma": [
     "O",
@@ -505,6 +537,14 @@
     "m"
    ],
    "cuerpo": "\\Mat[#1]{#2}\\Vect[#3]{#4}"
+  },
+  "MVect": {
+   "firma": [
+    "s",
+    "o",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\left[\\Vect[#2]{#3}\\vphantom{\\Big.}\\right]} { \\big[\\Vect[#2]{#3} \\big ]}"
   },
   "MVectC": {
    "firma": [
@@ -523,6 +563,14 @@
     "m"
    ],
    "cuerpo": "\\IfBooleanTF#1 {\\Trans{\\left[\\VectF[#2]{#3}{#4}\\vphantom{\\Big.}\\right]}} {\\Trans{ \\big[\\VectF[#2]{#3}{#4} \\big]}}"
+  },
+  "MVectT": {
+   "firma": [
+    "s",
+    "o",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Trans{\\MVect*[#2]{#3}} } {\\Trans{\\MVect [#2]{#3}} }"
   },
   "Mat": {
    "firma": [
@@ -545,6 +593,14 @@
     "m"
    ],
    "cuerpo": "\\RidxE{\\Mat{#2}}{#1}{\\T}"
+  },
+  "MatTPE": {
+   "firma": [
+    "s",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\RidxEPE*{\\Mat{#3}}{#2}{\\T}} {\\RidxEPE*{\\Mat{#3}}{#2}{\\T}}"
   },
   "MatTp": {
    "firma": [
@@ -689,6 +745,15 @@
    ],
    "cuerpo": "{{#1}_{#2}^{#3}}"
   },
+  "RidxEPE": {
+   "firma": [
+    "s",
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\Parentesis*{\\RidxE{#2}{#3}{#4}}} {\\Parentesis {\\RidxE{#2}{#3}{#4}}}"
+  },
   "RidxEpE": {
    "firma": [
     "s",
@@ -741,6 +806,14 @@
     "m"
    ],
    "cuerpo": "\\MV {#1}{#2}=\\Vect{#3}"
+  },
+  "SELTP": {
+   "firma": [
+    "m",
+    "m",
+    "m"
+   ],
+   "cuerpo": "\\MTVP*{#1}{#2}=\\Vect{#3}"
   },
   "SITEC": {
    "firma": [
@@ -1461,6 +1534,13 @@
    ],
    "cuerpo": "\\IfBooleanTF#1 {\\Trans{{\\parentesis*{#2}}}} {\\Trans{{\\parentesis {#2}}}}"
   },
+  "VEstmc": {
+   "firma": [
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\Estmc{\\Vect[#1]{#2}}"
+  },
   "VM": {
    "firma": [
     "O",
@@ -1469,6 +1549,13 @@
     "m"
    ],
    "cuerpo": "\\Vect[#1]{#2}\\Mat[#3]{#4}"
+  },
+  "VTV": {
+   "firma": [
+    "o",
+    "m"
+   ],
+   "cuerpo": "\\MVectT[#1]{#2}\\!\\MVect[#1]{#2}"
   },
   "Vect": {
    "firma": [
@@ -2423,6 +2510,21 @@
   "minus": {
    "firma": [],
    "cuerpo": "\\hbox{-}"
+  },
+  "modulus": {
+   "firma": [
+    "s",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {\\left|{#2}\\right|} { |{#2} |}"
+  },
+  "norma": {
+   "firma": [
+    "s",
+    "O",
+    "m"
+   ],
+   "cuerpo": "\\IfBooleanTF#1 {{\\left\\lVert{#3}\\right\\rVert}_{#2}} {{\\lVert{#3}\\rVert}_{#2}}"
   },
   "nulls": {
    "firma": [

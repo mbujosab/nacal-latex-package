@@ -55,3 +55,7 @@
 \Mint{i}{j}\quad\MintT{i}{j}\quad\MP\quad\MPT\quad\PC{\Mat{A}}\quad\PF{\Mat{A}}\quad\su{\lambda}{i}{j}\quad\pr{\alpha}{j}\quad\pe{i}{j}
 \dotprod{a}{b}\quad\dotprod[i]{a}[j]{b}\quad\dotProd{\VectF{A}{i}}{\Vect{x}}\quad\MTV{A}{b}\quad\MTM{A}\quad\MMT{A}\quad\MMT[k]{A}
 \MVectC{A}{j}\quad\MVectC*{A}{j}\quad\MVectFT{A}{i}\quad\eleMM{A}{i}{j}\quad\mifun{f}{\EV{D}}{\EV{V}}\quad\mifun*{f}{\R[n]}{\R[m]}\quad\Z\quad\Z[n]
+\norma{\Vect{a}}\quad\norma{\Vect{a}}^2=\dotprod{a}{a}\quad\norma[2]{\Vect{a}}\quad\norma*{\frac{1}{2}\Vect{a}}\quad\modulus{\lambda}\quad\modulus*{\frac{a}{b}}\quad\modulus{\dotprod{a}{b}}\leq\norma{\Vect{a}}\norma{\Vect{b}}
+\SELTP{A}{y}{0}\quad\VEstmc{y}\quad\VEstmc{x}\quad\VEstmc[i]{x}\quad\VEstmc{\beta}\quad\MV{A}{x}=\VEstmc{y}
+\InvMTM{A}\quad\InvMTM*{A}\quad\InvMTM[k]{A}\quad\VEstmc{x}=\InvMTM{A}\MTV{A}{y}
+\MInvMTMMT{A}\quad\MInvMTMMT[k]{A}\quad\MInvMTMMT*{A}\quad\MInvMTMMT{A}\Vect{y}=\VEstmc{y}
